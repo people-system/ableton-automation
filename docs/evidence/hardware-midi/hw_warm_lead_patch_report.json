@@ -1,0 +1,52 @@
+{
+  "patch": {
+    "channel": 1,
+    "message_count": 3,
+    "messages": [
+      {
+        "kind": "program_change",
+        "channel": 1,
+        "data": [
+          12
+        ],
+        "bytes": [
+          192,
+          12
+        ]
+      },
+      {
+        "kind": "control_change",
+        "channel": 1,
+        "data": [
+          74,
+          40
+        ],
+        "bytes": [
+          176,
+          74,
+          40
+        ]
+      },
+      {
+        "kind": "control_change",
+        "channel": 1,
+        "data": [
+          71,
+          90
+        ],
+        "bytes": [
+          176,
+          71,
+          90
+        ]
+      }
+    ],
+    "delivery": "via M4L bridge (Decision 6); sound/patch change is a manual confirmation checkpoint (spec \u00a78)"
+  },
+  "latency": {
+    "latency_ms": 12.0,
+    "track_delay_ms": -12.0,
+    "tempo_bpm": 126.0,
+    "samples": 1
+  }
+}

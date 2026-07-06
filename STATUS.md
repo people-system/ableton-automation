@@ -6,50 +6,54 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 7 — Arrangement Builder** (`feature/arrangement-builder`).
-      Live-independent parts built & unit-tested (section templates + exact
-      bar allocation, `arrangement` plan schema + validation, structure→plan
-      builder with density-driven track activation and named cues, place→verify
-      apply with Session-View fallback, client wrappers for the arrangement
-      write suite + pro read-back ports, CLI; 22 F7 unit tests).
-      `docs/arrangement.md`; a 64-bar `full` arrangement under
-      `docs/evidence/arrangement-builder/`. Remaining = the **Mac checkpoint**:
-      port the read-back trio + live placement round-trip
-      (`scripts/arrange.py --apply-plan …`).
+- [ ] **Feature 8 — Hardware MIDI** (`feature/hardware-midi`).
+      Build-machine side built & unit-tested (PC/CC MIDI encoding from the voice
+      hardware block, latency math — measure/track-delay/within-tolerance,
+      arm/record client ports incl. a `send_command` timeout for the 300 s
+      `record_arrangement`, deferred record round-trip + patch delivery prep;
+      20 F8 unit tests). `docs/hardware-midi.md`; HW voice + patch/latency report
+      under `docs/evidence/hardware-midi/`. Remaining = **hardware + Mac + manual
+      checkpoints**: sound/patch-change confirmation (via the M4L bridge), real
+      HW record, latency measurement, and the routing template.
 
 ## Next (queued)
 
 - [ ] Mac checkpoints (all deferred, build-here/run-Mac): F2 read-back,
-      F3 apply, F4 remote-script port + clip round-trip, F5 voice apply,
-      F6 envelope port + round-trip, F7 read-back port + arrangement round-trip.
+      F3 apply, F4 clip round-trip, F5 voice apply, F6 envelope round-trip,
+      F7 arrangement round-trip, F8 HW record/patch/latency (+ manual sound
+      confirmation).
 - [ ] Follow-up ports: `clear_clip_notes` (F4 in-place replace); mixer/send
-      envelope handler (F6 automates sends/volume via the macro contract for now).
-- [ ] Feature 8 — Hardware MIDI (`feature/hardware-midi`); PC/CC from voice JSON,
-      arm/record ports, latency measurement. **Needs hardware + Mac** — most of
-      F8 is a manual/hardware checkpoint; build-machine side is thin.
+      envelope handler (F6); M4L bridge for HW PC/CC delivery (F8, Decision 6).
 - [ ] Feature 9 — Export Pipeline (`feature/export-pipeline`); naming/manifest/
       stem-grouping are Live-free; capture via `record_arrangement` is deferred.
 - [ ] Feature 10 — Demo Workflow (`feature/demo-workflow`); chains F3→F9 via
       plan/apply; run log + package.
 - [ ] Push all branches + `main` to the git remote (need URL from user).
 - [ ] Merge chain when approved (held; do not merge yet):
-      repo-audit → spec → ableton-connection → midi-generation → clip-editing
-      → voice-builder → automation-envelopes → arrangement-builder → `main`.
+      repo-audit → spec → … → arrangement-builder → hardware-midi → `main`.
 
 ## Blocked / deferred
 
-- **F2 read-back**, **F3 apply**, **F4 remote-script port + clip round-trip**,
-  **F5 voice apply**, **F6 envelope port + round-trip**, **F7 read-back port +
-  arrangement round-trip** — need Ableton on the Mac; deferred (build-here/run-Mac).
-- **F8 hardware** — needs a real synth + Mac + manual sound confirmation; the
-  build-machine side (PC/CC from voice JSON, plan) is thin. Likely the first
-  feature that is *mostly* a hardware checkpoint.
+- **Mac/Live checkpoints (F2–F7)** — read-back / apply / round-trips need Ableton
+  on the Mac; deferred (build-here/run-Mac model).
+- **F8 hardware** — needs a real synth + Mac + manual sound confirmation + the
+  M4L bridge for PC/CC delivery + the routing template. The build-machine side
+  (MIDI encoding, latency math, arm/record ports) is done; no unattended live
+  pytest test (recording without a synth would create silent takes).
 - **Template-set ownership** (Open Decision 5) — deferred to template subsystem.
-  The macro contract + `docs/macro-map.md` are produced (F5) and reused by F6;
-  the template that implements them is what the F5/F6 live checkpoints still need.
+  Produced/assumed by F5 (macros), F6 (automation), F8 (`[AI] HW`/`[AI] HW Rec`
+  routing); the `.als` implementing them is what the F5/F6/F8 checkpoints need.
 
 ## Done (recent)
 
+- **Feature 8 (build-machine parts)**: `ableton_ai.hardware` — `messages`
+  (PC/CC MIDI encoding + `patch_messages` from a voice hardware block, 7-bit /
+  channel validation), `latency` (measure ms, beats↔seconds, compensating
+  track delay, within-tolerance re-test, `LatencyMeasurement`), `apply`
+  (Mac-deferred: `record_hardware` arm→record→disarm→read-back, `patch_delivery`
+  for the M4L bridge). Client arm/record ports + a `send_command(timeout=)`
+  override for the 300 s `record_arrangement`. 20 F8 unit tests pass (173 total);
+  `docs/hardware-midi.md`; HW voice + patch/latency evidence.
 - **Feature 7 (build-machine parts)**: `ableton_ai.arrangement` — `sections`
   (intro/build/dense/breakdown/end types + structures; `allocate_bars` sums
   exactly on bar lines), `plan` (Section/Placement schema + validation:
@@ -103,4 +107,4 @@ _Keep this short. Move finished items to the Done section, then to
 
 ---
 
-_Last updated: 2026-07-06 — F7 build parts done; read-back port + arrangement round-trip deferred to Mac_
+_Last updated: 2026-07-06 — F8 build-machine side done; HW record/patch/latency deferred to Mac + hardware_

@@ -1,0 +1,62 @@
+{
+  "voice_name": "hw_warm_lead",
+  "spec_version": 1,
+  "description": "warm gritty analog lead, bright and moving",
+  "moves": [
+    {
+      "target": "macro",
+      "id": "M1",
+      "name": "Brightness",
+      "value": 0.59,
+      "rationale": "warm -> soften highs; bright -> cutoff up"
+    },
+    {
+      "target": "macro",
+      "id": "M2",
+      "name": "Texture",
+      "value": 0.7,
+      "rationale": "gritty -> texture up"
+    },
+    {
+      "target": "macro",
+      "id": "M5",
+      "name": "Motion",
+      "value": 0.65,
+      "rationale": "moving -> motion up"
+    },
+    {
+      "target": "macro",
+      "id": "M6",
+      "name": "Drive",
+      "value": 0.7,
+      "rationale": "gritty -> drive up"
+    },
+    {
+      "target": "macro",
+      "id": "M8",
+      "name": "Character",
+      "value": 0.69,
+      "rationale": "warm -> vintage character; analog -> character up"
+    }
+  ],
+  "unmapped": [
+    {
+      "request": "lead",
+      "suggestion": "animated, clean, digital"
+    }
+  ],
+  "hardware": {
+    "program_change": 12,
+    "cc": [
+      {
+        "num": 74,
+        "value": 40
+      },
+      {
+        "num": 71,
+        "value": 90
+      }
+    ],
+    "latency_offset_ms": null
+  }
+}

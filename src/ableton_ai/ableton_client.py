@@ -64,7 +64,14 @@ MODIFYING_COMMANDS = frozenset({
     "set_arrangement_clip_property", "delete_arrangement_clip",
     "create_cue_point", "delete_cue_point", "play_arrangement",
     "set_back_to_arranger", "create_scene", "set_scene_name", "fire_scene",
+    # F8 hardware: arm/record (ports from pro). record_arrangement uses an
+    # explicit long timeout at the call site, not this list.
+    "set_track_arm", "set_record_mode", "set_arrangement_overdub",
 })
+
+#: The remote script bounds `record_arrangement` at 300 s; the client waits a
+#: touch longer so a full take isn't cut off (spec §F8).
+RECORD_TIMEOUT = 310.0
 
 _DOC = "See docs/connection.md."
 
@@ -172,29 +179,31 @@ class AbletonClient:
 
     # -- core round-trip ----------------------------------------------------
 
-    def send_command(self, command_type: str, params: Optional[dict] = None) -> Any:
+    def send_command(self, command_type: str, params: Optional[dict] = None,
+                     *, timeout: Optional[float] = None) -> Any:
         """Send one command and return its ``result``.
 
         Connects lazily if needed. Exactly one request / one response, no retry.
         Raises the appropriate :class:`AbletonClientError` subclass on failure.
+        ``timeout`` overrides the read timeout for long operations (e.g. the F8
+        ``record_arrangement``, which the remote script bounds at 300 s).
         """
         if self._sock is None:
             self.connect()
 
         command = {"type": command_type, "params": params or {}}
         is_modifying = command_type in MODIFYING_COMMANDS
+        wait = timeout if timeout is not None else (
+            self.modify_read_timeout if is_modifying else self.read_timeout)
 
         try:
             self._sock.sendall(json.dumps(command).encode("utf-8"))
-            self._sock.settimeout(
-                self.modify_read_timeout if is_modifying else self.read_timeout
-            )
+            self._sock.settimeout(wait)
             raw = self._receive_full_response(self._sock)
         except socket.timeout as exc:
             self.close()
             raise AbletonTimeout(
-                f"Ableton did not respond to '{command_type}' within "
-                f"{self.modify_read_timeout if is_modifying else self.read_timeout}s. "
+                f"Ableton did not respond to '{command_type}' within {wait}s. "
                 f"If the command modifies state it may still have applied — "
                 f"reconnect and read back to verify. {_DOC}"
             ) from exc
@@ -464,6 +473,30 @@ class AbletonClient:
     def set_scene_name(self, scene_index: int, name: str) -> dict:
         """Name a Session scene (Session-View fallback, F7)."""
         return self.send_command("set_scene_name", {"scene_index": scene_index, "name": name})
+
+    # -- hardware arm / record (F8 ports from pro) --------------------------
+
+    def set_track_arm(self, track_index: int, arm: bool) -> dict:
+        """Arm/disarm a track for recording. Reply echoes ``arm``. Ported."""
+        return self.send_command("set_track_arm",
+                                 {"track_index": track_index, "arm": arm})
+
+    def set_record_mode(self, on: bool) -> dict:
+        """Enable/disable global arrangement record. Ported from pro."""
+        return self.send_command("set_record_mode", {"on": on})
+
+    def set_arrangement_overdub(self, on: bool) -> dict:
+        """Enable/disable arrangement overdub. Ported from pro."""
+        return self.send_command("set_arrangement_overdub", {"on": on})
+
+    def record_arrangement(self, sections: list[dict], start_time: float = 0.0) -> dict:
+        """Record Session clips into the arrangement by firing scenes at timed
+        intervals (``sections=[{scene_index, bars}]``). Long operation — waits up
+        to :data:`RECORD_TIMEOUT`. Ported from pro."""
+        return self.send_command(
+            "record_arrangement",
+            {"sections": sections, "start_time": start_time},
+            timeout=RECORD_TIMEOUT)
 
     # -- high-level confirmation (read-only; used by the F2 smoke test) ------
 
