@@ -6,42 +6,53 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 5 — Voice Builder** (`feature/voice-builder`).
-      Live-independent parts built & unit-tested (8-macro contract + write
-      whitelist, versioned descriptor lexicon data file, Voice JSON schema +
-      save/load, description→plan builder with unmapped flagging, voice-apply
-      orchestration, client device-param wrappers, CLI, 23 F5 unit tests).
-      Produced `docs/macro-map.md` (the macro contract) + 3 voices under
-      `docs/evidence/voice-builder/`. Remaining = the **Mac checkpoint**: apply
-      a voice onto a template rack, verified by display-value + read-back
-      (`scripts/build_voice.py --apply …`) — needs a template whose macros are
-      renamed to the contract (template ownership still deferred, Decision 5).
+- [ ] **Feature 6 — Automation Envelopes** (`feature/automation-envelopes`).
+      Live-independent parts built & unit-tested (pure curve generators —
+      linear/exp/s-curve/stepped/LFO with density control; envelope schema +
+      `automation` plan; named musical moves reusing the F5 writable surface;
+      clear→write→verify apply orchestration; client wrappers for the four
+      ported handlers; CLI; 26 F6 unit tests). `docs/automation.md`; evidence
+      plan covering all six target types under
+      `docs/evidence/automation-envelopes/`. Remaining = the **Mac checkpoint**:
+      port the envelope handlers + live write/read/clear round-trip
+      (`scripts/automate.py --apply-plan …`).
 
 ## Next (queued)
 
 - [ ] Mac checkpoints (all deferred, build-here/run-Mac): F2 read-back,
-      F3 apply, F4 remote-script port + clip round-trip, F5 voice apply.
-- [ ] Follow-up port: `clear_clip_notes`/`remove_notes_extended` for true
-      in-place clip replace (F4 currently writes edits to a fresh `[AI] ` slot).
-- [ ] Feature 6 — Automation Envelopes (`feature/automation-envelopes`);
-      smoke-test extended `manage_clip_automation`, then port pro's envelope
-      trio + `set_send_level`; curve generators as pure functions.
+      F3 apply, F4 remote-script port + clip round-trip, F5 voice apply,
+      F6 envelope port + envelope round-trip.
+- [ ] Follow-up ports: `clear_clip_notes` (F4 in-place replace); mixer/send
+      envelope handler (F6 automates sends/volume via the macro contract for now).
+- [ ] Feature 7 — Arrangement Builder (`feature/arrangement-builder`); section
+      plan → arrangement placement; port `get_full_arrangement`/
+      `get_arrangement_clips`/`play_arrangement` for read-back.
 - [ ] Push all branches + `main` to the git remote (need URL from user).
 - [ ] Merge chain when approved (held; do not merge yet):
       repo-audit → spec → ableton-connection → midi-generation → clip-editing
-      → voice-builder → `main`.
+      → voice-builder → automation-envelopes → `main`.
 
 ## Blocked / deferred
 
 - **F2 read-back**, **F3 apply**, **F4 remote-script port + clip round-trip**,
-  **F5 voice apply** — need Ableton on the Mac; deferred to Mac setup
-  (build-here/run-Mac model).
+  **F5 voice apply**, **F6 envelope port + round-trip** — need Ableton on the
+  Mac; deferred to Mac setup (build-here/run-Mac model).
 - **Template-set ownership** (Open Decision 5) — deferred to template subsystem.
-  The macro contract + `docs/macro-map.md` are produced (F5); the template that
-  implements them is the only piece the F5 live checkpoint still needs.
+  The macro contract + `docs/macro-map.md` are produced (F5) and reused by F6;
+  the template that implements them is what the F5/F6 live checkpoints still need.
 
 ## Done (recent)
 
+- **Feature 6 (build-machine parts)**: `ableton_ai.automation` — `curves` (pure
+  linear/exponential/s-curve/stepped/LFO generators, breakpoint-density control,
+  monotonic-where-intended), `envelope` (target=macro/whitelisted-param,
+  Envelope schema + `automation` plan), `moves` (named filter_sweep/eq_sweep/
+  reverb_send/delay_send/lfo_depth/volume_fade, seeded from LivePilot
+  automation-as-music), `apply` (Mac-deferred: idempotent clear→write→read-back
+  verify), client wrappers for the four ported handlers (`set/get/clear_clip_
+  envelope`, `set_send_level`). 26 F6 unit tests pass (131 total);
+  `docs/automation.md` (incl. the `manage_clip_automation` skip, Decision 2);
+  6-target evidence plan under `docs/evidence/automation-envelopes/`.
 - **Feature 5 (build-machine parts)**: `ableton_ai.voice` — `macros` (8-macro
   contract §4.6 + writable whitelist, "no blind VST editing" enforced),
   `descriptors.json` + `lexicon` (versioned descriptor→macro data, seeded from
@@ -75,4 +86,4 @@ _Keep this short. Move finished items to the Done section, then to
 
 ---
 
-_Last updated: 2026-07-06 — F5 build parts done; voice apply deferred to Mac (needs template rack)_
+_Last updated: 2026-07-06 — F6 build parts done; envelope port + round-trip deferred to Mac_

@@ -1,0 +1,404 @@
+{
+  "plan_kind": "automation",
+  "spec_version": 1,
+  "created_for": "F6 evidence: all six move types over a 32-beat clip",
+  "clip_ref": {
+    "note": "offline plan; bind to a clip at apply time"
+  },
+  "clip_length_beats": 32.0,
+  "idempotent": "replace (clear then rewrite; never stack)",
+  "envelopes": [
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M1",
+        "name": "Brightness"
+      },
+      "curve_name": "s_curve",
+      "rationale": "open the filter with a settling s-curve (build-up)",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.2
+        },
+        {
+          "time_beats": 2.133333,
+          "value": 0.208919
+        },
+        {
+          "time_beats": 4.266667,
+          "value": 0.234015
+        },
+        {
+          "time_beats": 6.4,
+          "value": 0.2728
+        },
+        {
+          "time_beats": 8.533333,
+          "value": 0.322785
+        },
+        {
+          "time_beats": 10.666667,
+          "value": 0.381481
+        },
+        {
+          "time_beats": 12.8,
+          "value": 0.4464
+        },
+        {
+          "time_beats": 14.933333,
+          "value": 0.515052
+        },
+        {
+          "time_beats": 17.066667,
+          "value": 0.584948
+        },
+        {
+          "time_beats": 19.2,
+          "value": 0.6536
+        },
+        {
+          "time_beats": 21.333333,
+          "value": 0.718519
+        },
+        {
+          "time_beats": 23.466667,
+          "value": 0.777215
+        },
+        {
+          "time_beats": 25.6,
+          "value": 0.8272
+        },
+        {
+          "time_beats": 27.733333,
+          "value": 0.865985
+        },
+        {
+          "time_beats": 29.866667,
+          "value": 0.891081
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M7",
+        "name": "Space"
+      },
+      "curve_name": "exponential",
+      "rationale": "delay/space send throw via Space macro",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.0
+        },
+        {
+          "time_beats": 2.133333,
+          "value": 0.002667
+        },
+        {
+          "time_beats": 4.266667,
+          "value": 0.010667
+        },
+        {
+          "time_beats": 6.4,
+          "value": 0.024
+        },
+        {
+          "time_beats": 8.533333,
+          "value": 0.042667
+        },
+        {
+          "time_beats": 10.666667,
+          "value": 0.066667
+        },
+        {
+          "time_beats": 12.8,
+          "value": 0.096
+        },
+        {
+          "time_beats": 14.933333,
+          "value": 0.130667
+        },
+        {
+          "time_beats": 17.066667,
+          "value": 0.170667
+        },
+        {
+          "time_beats": 19.2,
+          "value": 0.216
+        },
+        {
+          "time_beats": 21.333333,
+          "value": 0.266667
+        },
+        {
+          "time_beats": 23.466667,
+          "value": 0.322667
+        },
+        {
+          "time_beats": 25.6,
+          "value": 0.384
+        },
+        {
+          "time_beats": 27.733333,
+          "value": 0.450667
+        },
+        {
+          "time_beats": 29.866667,
+          "value": 0.522667
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M7",
+        "name": "Space"
+      },
+      "curve_name": "exponential",
+      "rationale": "exponential reverb-send swell (swelling space)",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.05
+        },
+        {
+          "time_beats": 2.133333,
+          "value": 0.050861
+        },
+        {
+          "time_beats": 4.266667,
+          "value": 0.054869
+        },
+        {
+          "time_beats": 6.4,
+          "value": 0.063416
+        },
+        {
+          "time_beats": 8.533333,
+          "value": 0.077541
+        },
+        {
+          "time_beats": 10.666667,
+          "value": 0.098113
+        },
+        {
+          "time_beats": 12.8,
+          "value": 0.125895
+        },
+        {
+          "time_beats": 14.933333,
+          "value": 0.161578
+        },
+        {
+          "time_beats": 17.066667,
+          "value": 0.205797
+        },
+        {
+          "time_beats": 19.2,
+          "value": 0.259141
+        },
+        {
+          "time_beats": 21.333333,
+          "value": 0.322166
+        },
+        {
+          "time_beats": 23.466667,
+          "value": 0.395394
+        },
+        {
+          "time_beats": 25.6,
+          "value": 0.479325
+        },
+        {
+          "time_beats": 27.733333,
+          "value": 0.574435
+        },
+        {
+          "time_beats": 29.866667,
+          "value": 0.68118
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M1",
+        "name": "Brightness"
+      },
+      "curve_name": "linear",
+      "rationale": "linear tone lift via Brightness/EQ macro",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.4
+        },
+        {
+          "time_beats": 4.571429,
+          "value": 0.45
+        },
+        {
+          "time_beats": 9.142857,
+          "value": 0.5
+        },
+        {
+          "time_beats": 13.714286,
+          "value": 0.55
+        },
+        {
+          "time_beats": 18.285714,
+          "value": 0.6
+        },
+        {
+          "time_beats": 22.857143,
+          "value": 0.65
+        },
+        {
+          "time_beats": 27.428571,
+          "value": 0.7
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M5",
+        "name": "Motion"
+      },
+      "curve_name": "s_curve",
+      "rationale": "raise modulation/LFO depth over the section",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.1
+        },
+        {
+          "time_beats": 2.133333,
+          "value": 0.107644
+        },
+        {
+          "time_beats": 4.266667,
+          "value": 0.129156
+        },
+        {
+          "time_beats": 6.4,
+          "value": 0.1624
+        },
+        {
+          "time_beats": 8.533333,
+          "value": 0.205244
+        },
+        {
+          "time_beats": 10.666667,
+          "value": 0.255556
+        },
+        {
+          "time_beats": 12.8,
+          "value": 0.3112
+        },
+        {
+          "time_beats": 14.933333,
+          "value": 0.370044
+        },
+        {
+          "time_beats": 17.066667,
+          "value": 0.429956
+        },
+        {
+          "time_beats": 19.2,
+          "value": 0.4888
+        },
+        {
+          "time_beats": 21.333333,
+          "value": 0.544444
+        },
+        {
+          "time_beats": 23.466667,
+          "value": 0.594756
+        },
+        {
+          "time_beats": 25.6,
+          "value": 0.6376
+        },
+        {
+          "time_beats": 27.733333,
+          "value": 0.670844
+        },
+        {
+          "time_beats": 29.866667,
+          "value": 0.692356
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "target": {
+        "kind": "device_param",
+        "id": "gain",
+        "name": "gain"
+      },
+      "curve_name": "linear",
+      "rationale": "linear volume fade-out on a whitelisted gain param",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 1.0
+        },
+        {
+          "time_beats": 4.571429,
+          "value": 0.857143
+        },
+        {
+          "time_beats": 9.142857,
+          "value": 0.714286
+        },
+        {
+          "time_beats": 13.714286,
+          "value": 0.571429
+        },
+        {
+          "time_beats": 18.285714,
+          "value": 0.428571
+        },
+        {
+          "time_beats": 22.857143,
+          "value": 0.285714
+        },
+        {
+          "time_beats": 27.428571,
+          "value": 0.142857
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.0
+        }
+      ]
+    }
+  ]
+}

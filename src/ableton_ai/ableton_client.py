@@ -56,6 +56,9 @@ MODIFYING_COMMANDS = frozenset({
     "duplicate_clip", "set_clip_loop", "undo", "redo",
     # F5 voice builder: single write is extended-native; batch is a pro port.
     "batch_set_device_parameters",
+    # F6 automation: envelope trio + send level (ports from pro).
+    # `get_clip_envelope` is a read and stays on the short timeout.
+    "set_clip_envelope", "clear_clip_envelope", "set_send_level",
 })
 
 _DOC = "See docs/connection.md."
@@ -351,7 +354,48 @@ class AbletonClient:
             "parameter_indices": parameter_indices, "values": values,
         })
 
-    # -- high-level confirmation (read-only; used by the F2 smoke test) ------
+    # -- clip automation envelopes (F6 ports from pro) ----------------------
+
+    def get_clip_envelope(self, track_index: int, clip_index: int,
+                          device_index: int, parameter_index: int) -> dict:
+        """Read a clip's automation envelope for one device parameter
+        (read-only). Reply carries ``has_envelope`` and ``points`` (sampled
+        ``{time, value}``, normalized). Ported from pro."""
+        return self.send_command("get_clip_envelope", {
+            "track_index": track_index, "clip_index": clip_index,
+            "device_index": device_index, "parameter_index": parameter_index,
+        })
+
+    def set_clip_envelope(self, track_index: int, clip_index: int,
+                          device_index: int, parameter_index: int,
+                          points: list[dict]) -> dict:
+        """Write automation breakpoints (``[{time, value}]``, value normalized
+        0..1) for one device parameter in a clip. Does **not** clear first —
+        pair with :meth:`clear_clip_envelope` for idempotent replace. Ported."""
+        return self.send_command("set_clip_envelope", {
+            "track_index": track_index, "clip_index": clip_index,
+            "device_index": device_index, "parameter_index": parameter_index,
+            "points": points,
+        })
+
+    def clear_clip_envelope(self, track_index: int, clip_index: int,
+                            device_index: int, parameter_index: int) -> dict:
+        """Remove a clip's automation envelope for one device parameter — the
+        first half of idempotent replace (spec §F6). Ported from pro."""
+        return self.send_command("clear_clip_envelope", {
+            "track_index": track_index, "clip_index": clip_index,
+            "device_index": device_index, "parameter_index": parameter_index,
+        })
+
+    def set_send_level(self, track_index: int, send_index: int,
+                       value: float) -> dict:
+        """Set a track's send level to a normalized value (0..1). Reply echoes
+        ``actual_value``. Ported from pro (used for static send levels)."""
+        return self.send_command("set_send_level", {
+            "track_index": track_index, "send_index": send_index, "value": value,
+        })
+
+    # -- device parameters (F5 voice builder) -------------------------------
 
     def confirm(self) -> dict:
         """Read a full, non-destructive snapshot of the session and return a
