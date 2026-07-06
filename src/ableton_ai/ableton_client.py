@@ -51,6 +51,9 @@ MODIFYING_COMMANDS = frozenset({
     "delete_arrangement_clip", "set_arrangement_clip_property",
     "set_view", "control_arrangement_view", "manage_clip_automation",
     "set_track_volume", "set_track_panning",
+    # F4 ports from ableton-mcp-pro (clip editing). `get_clip_notes` /
+    # `get_arrangement_clip_notes` are reads and stay on the short timeout.
+    "duplicate_clip", "set_clip_loop", "undo", "redo",
 })
 
 _DOC = "See docs/connection.md."
@@ -254,6 +257,64 @@ class AbletonClient:
             "get_device_parameters",
             {"track_index": track_index, "device_index": device_index},
         )
+
+    # -- clip read-back (F4 ports; read-only) -------------------------------
+
+    def get_clip_notes(self, track_index: int, clip_index: int) -> dict:
+        """Notes of a Session-view MIDI clip (read-only). Reply carries
+        ``notes`` (pitch/start_time/duration/velocity/mute), ``length``,
+        ``clip_name``. Ported from ableton-mcp-pro; see docs/clip-editing.md."""
+        return self.send_command(
+            "get_clip_notes",
+            {"track_index": track_index, "clip_index": clip_index},
+        )
+
+    def get_arrangement_clip_notes(self, track_index: int,
+                                   arrangement_clip_index: int) -> dict:
+        """Notes of an Arrangement-view MIDI clip (read-only, F4 port)."""
+        return self.send_command(
+            "get_arrangement_clip_notes",
+            {"track_index": track_index,
+             "arrangement_clip_index": arrangement_clip_index},
+        )
+
+    # -- clip edit primitives (F4 ports; state-modifying) -------------------
+
+    def duplicate_clip(self, track_index: int, clip_index: int,
+                       target_index: int = -1) -> dict:
+        """Duplicate a Session clip to another slot on the same track. With
+        ``target_index=-1`` the next empty slot is used. This is the
+        **duplicate-first** primitive behind non-destructive edits of user
+        clips (spec §2.4/§F4). Ported from pro."""
+        return self.send_command(
+            "duplicate_clip",
+            {"track_index": track_index, "clip_index": clip_index,
+             "target_index": target_index},
+        )
+
+    def set_clip_loop(self, track_index: int, clip_index: int, *,
+                      loop_start: Optional[float] = None,
+                      loop_end: Optional[float] = None,
+                      looping: Optional[bool] = None) -> dict:
+        """Set a clip's loop region / toggle (beats). Only the provided fields
+        are changed; reply echoes ``looping``/``loop_start``/``loop_end``/
+        ``length``. Ported from pro."""
+        params: dict[str, Any] = {"track_index": track_index, "clip_index": clip_index}
+        if loop_start is not None:
+            params["loop_start"] = loop_start
+        if loop_end is not None:
+            params["loop_end"] = loop_end
+        if looping is not None:
+            params["looping"] = looping
+        return self.send_command("set_clip_loop", params)
+
+    def undo(self) -> dict:
+        """Undo the last Live action — the safety net for edits (F4 port)."""
+        return self.send_command("undo")
+
+    def redo(self) -> dict:
+        """Redo the last undone Live action (F4 port)."""
+        return self.send_command("redo")
 
     # -- high-level confirmation (read-only; used by the F2 smoke test) ------
 

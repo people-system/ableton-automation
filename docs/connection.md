@@ -60,6 +60,8 @@ User Remote Scripts/
 
 > Once we port handlers from `ableton-mcp-pro` (F4/F6/F8), this is the file that
 > gets the added command branches — re-copy it after each port. (ADR-0001.)
+> The **F4 port** (six clip-editing handlers) is specified in
+> `docs/clip-editing.md`.
 
 ## Step 2 — Enable it in Live
 

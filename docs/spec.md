@@ -115,7 +115,7 @@ operates on these; only the apply step touches Live.
 ### 4.2 Plan JSON (all plan kinds share this envelope)
 ```jsonc
 {
-  "plan_kind": "generation | voice | automation | arrangement | export",
+  "plan_kind": "generation | clip_edit | voice | automation | arrangement | export",
   "spec_version": 1,
   "created_for": "human-readable request text",
   "targets": [ /* ordered moves; shape depends on plan_kind */ ],
@@ -125,6 +125,9 @@ operates on these; only the apply step touches Live.
 - Plans are **idempotent**: re-applying the same plan reproduces the same result
   (clips reproduced, envelopes cleared+rewritten not stacked).
 - Plans are the unit of reproducibility for the F10 demo (replay from `plans/`).
+- The `clip_edit` kind (F4) carries `source`/`dest`/`op`/`source_ir`/`edited_ir`
+  + a `verification` diff in place of `targets`/`naming` — it edits an existing
+  clip rather than composing new targets.
 
 ### 4.3 Voice JSON (F5, with F8 hardware fields declared now)
 ```jsonc
@@ -197,6 +200,11 @@ arrangement suite (`create_arrangement_midi_clip`, `duplicate_clip_to_arrangemen
   (`README.md:54`). Do not use; use pro's envelope trio (F6, Decision 2).
 - **Export Audio dialog** — not LOM-scriptable. v1 uses record-based capture
   (F9, Decision 4).
+- **No clear-/remove-notes handler** in either server (`add_notes_to_clip` uses
+  `Clip.set_notes`, which *adds*). F4 therefore writes edits to a fresh `[AI] `
+  slot (non-destructive by construction) rather than rewriting in place; a
+  `clear_clip_notes` port is the follow-up for true in-place replace. See
+  `docs/clip-editing.md`.
 
 ---
 
