@@ -6,6 +6,13 @@ tmp/
 # Reference repos — local resource, pinned by commit hash in docs/repo-audit.md
 repos/
 
+# Rendered audio (F9 export outputs) — keep the dir tree (.gitkeep), not binaries
+*.wav
+*.aif
+*.aiff
+*.flac
+exports/*/
+
 # Secrets & local config
 .env
 .env.*

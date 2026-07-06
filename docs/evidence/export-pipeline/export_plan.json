@@ -1,0 +1,53 @@
+{
+  "plan_kind": "export",
+  "spec_version": 1,
+  "created_for": "F9 evidence from the F7 64-bar arrangement",
+  "project": "ableton_ai",
+  "date": "20260706",
+  "bpm": 126,
+  "key_token": "Dmin",
+  "version": 1,
+  "root": "docs/evidence/export-pipeline/exports",
+  "run_dir": "docs/evidence/export-pipeline/exports/ableton_ai/20260706",
+  "manifest_path": "docs/evidence/export-pipeline/exports/ableton_ai/20260706/manifest.json",
+  "stems": [
+    {
+      "descriptor": "drums",
+      "filename": "ableton_ai_20260706_126bpm_Dmin_drums_v1.wav",
+      "path": "docs/evidence/export-pipeline/exports/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_drums_v1.wav",
+      "track_indices": [
+        0
+      ]
+    },
+    {
+      "descriptor": "bass",
+      "filename": "ableton_ai_20260706_126bpm_Dmin_bass_v1.wav",
+      "path": "docs/evidence/export-pipeline/exports/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_bass_v1.wav",
+      "track_indices": [
+        1
+      ]
+    },
+    {
+      "descriptor": "harmony",
+      "filename": "ableton_ai_20260706_126bpm_Dmin_harmony_v1.wav",
+      "path": "docs/evidence/export-pipeline/exports/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_harmony_v1.wav",
+      "track_indices": [
+        2
+      ]
+    },
+    {
+      "descriptor": "melody",
+      "filename": "ableton_ai_20260706_126bpm_Dmin_melody_v1.wav",
+      "path": "docs/evidence/export-pipeline/exports/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_melody_v1.wav",
+      "track_indices": [
+        3
+      ]
+    }
+  ],
+  "mix": {
+    "descriptor": "mix",
+    "filename": "ableton_ai_20260706_126bpm_Dmin_mix_v1.wav",
+    "path": "docs/evidence/export-pipeline/exports/ableton_ai/20260706/mix/ableton_ai_20260706_126bpm_Dmin_mix_v1.wav",
+    "track_indices": null
+  }
+}

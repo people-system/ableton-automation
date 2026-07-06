@@ -6,46 +6,55 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 8 — Hardware MIDI** (`feature/hardware-midi`).
-      Build-machine side built & unit-tested (PC/CC MIDI encoding from the voice
-      hardware block, latency math — measure/track-delay/within-tolerance,
-      arm/record client ports incl. a `send_command` timeout for the 300 s
-      `record_arrangement`, deferred record round-trip + patch delivery prep;
-      20 F8 unit tests). `docs/hardware-midi.md`; HW voice + patch/latency report
-      under `docs/evidence/hardware-midi/`. Remaining = **hardware + Mac + manual
-      checkpoints**: sound/patch-change confirmation (via the M4L bridge), real
-      HW record, latency measurement, and the routing template.
+- [ ] **Feature 9 — Export Pipeline** (`feature/export-pipeline`).
+      Live-independent parts built & unit-tested (stem grouping from the
+      arrangement, folder layout + convention names + versioning with a hard
+      no-overwrite guard, `export` plan schema, automatic manifest from real
+      WAVs via stdlib `wave` — duration/SR/bit-depth/peak/non-silence/sha256,
+      deferred record-based capture; 23 F9 unit tests). `docs/export.md`; export
+      plan + manifest under `docs/evidence/export-pipeline/`. Remaining = the
+      **Mac checkpoint**: record/resample capture (Decision 4) + the documented
+      manual render step, then `write_run_manifest`.
 
 ## Next (queued)
 
+- [ ] Feature 10 — Demo Workflow (`feature/demo-workflow`); one command chains
+      F3→F9 via their plan/apply interfaces; run log in `plans/runs/`; package.
 - [ ] Mac checkpoints (all deferred, build-here/run-Mac): F2 read-back,
       F3 apply, F4 clip round-trip, F5 voice apply, F6 envelope round-trip,
       F7 arrangement round-trip, F8 HW record/patch/latency (+ manual sound
-      confirmation).
+      confirmation), F9 record-capture + render.
 - [ ] Follow-up ports: `clear_clip_notes` (F4 in-place replace); mixer/send
       envelope handler (F6); M4L bridge for HW PC/CC delivery (F8, Decision 6).
-- [ ] Feature 9 — Export Pipeline (`feature/export-pipeline`); naming/manifest/
-      stem-grouping are Live-free; capture via `record_arrangement` is deferred.
-- [ ] Feature 10 — Demo Workflow (`feature/demo-workflow`); chains F3→F9 via
-      plan/apply; run log + package.
 - [ ] Push all branches + `main` to the git remote (need URL from user).
 - [ ] Merge chain when approved (held; do not merge yet):
-      repo-audit → spec → … → arrangement-builder → hardware-midi → `main`.
+      repo-audit → spec → … → hardware-midi → export-pipeline → `main`.
 
 ## Blocked / deferred
 
-- **Mac/Live checkpoints (F2–F7)** — read-back / apply / round-trips need Ableton
-  on the Mac; deferred (build-here/run-Mac model).
+- **Mac/Live checkpoints (F2–F7, F9)** — read-back / apply / round-trips / audio
+  capture need Ableton on the Mac; deferred (build-here/run-Mac model).
 - **F8 hardware** — needs a real synth + Mac + manual sound confirmation + the
-  M4L bridge for PC/CC delivery + the routing template. The build-machine side
-  (MIDI encoding, latency math, arm/record ports) is done; no unattended live
-  pytest test (recording without a synth would create silent takes).
+  M4L bridge for PC/CC delivery + the routing template. Build-machine side done;
+  no unattended live pytest test (recording without a synth would be silent).
+- **F9 capture** — Export Audio isn't LOM-scriptable (Decision 4); capture is
+  record/resample + a manual render checkpoint. Layout/manifest/versioning are
+  done and fully tested against real WAVs; only the audio render is deferred.
 - **Template-set ownership** (Open Decision 5) — deferred to template subsystem.
   Produced/assumed by F5 (macros), F6 (automation), F8 (`[AI] HW`/`[AI] HW Rec`
   routing); the `.als` implementing them is what the F5/F6/F8 checkpoints need.
 
 ## Done (recent)
 
+- **Feature 9 (build-machine parts)**: `ableton_ai.export` — `grouping` (tracks→
+  drums/bass/harmony/melody/fx, nothing dropped), `layout` (predictable tree +
+  convention names + `next_version`/`ensure_no_overwrite`), `plan` (`export`
+  plan from an arrangement, versioned), `manifest` (stdlib `wave`: duration/SR/
+  bit-depth/channels/peak/non-silence/sha256; ±1-bar duration check), `apply`
+  (Mac-deferred capture via `record_arrangement` + runnable prepare/finalize).
+  23 F9 unit tests pass (196 total); `docs/export.md`; export plan + manifest
+  (from real rendered WAVs) under `docs/evidence/export-pipeline/`. Audio
+  binaries git-ignored.
 - **Feature 8 (build-machine parts)**: `ableton_ai.hardware` — `messages`
   (PC/CC MIDI encoding + `patch_messages` from a voice hardware block, 7-bit /
   channel validation), `latency` (measure ms, beats↔seconds, compensating
@@ -107,4 +116,4 @@ _Keep this short. Move finished items to the Done section, then to
 
 ---
 
-_Last updated: 2026-07-06 — F8 build-machine side done; HW record/patch/latency deferred to Mac + hardware_
+_Last updated: 2026-07-06 — F9 build parts done; record-capture + render deferred to Mac (Decision 4)_
