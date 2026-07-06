@@ -59,6 +59,11 @@ MODIFYING_COMMANDS = frozenset({
     # F6 automation: envelope trio + send level (ports from pro).
     # `get_clip_envelope` is a read and stays on the short timeout.
     "set_clip_envelope", "clear_clip_envelope", "set_send_level",
+    # F7 arrangement: extended write suite + pro read-back ports.
+    "create_arrangement_clip", "duplicate_to_arrangement",
+    "set_arrangement_clip_property", "delete_arrangement_clip",
+    "create_cue_point", "delete_cue_point", "play_arrangement",
+    "set_back_to_arranger", "create_scene", "set_scene_name", "fire_scene",
 })
 
 _DOC = "See docs/connection.md."
@@ -395,7 +400,72 @@ class AbletonClient:
             "track_index": track_index, "send_index": send_index, "value": value,
         })
 
-    # -- device parameters (F5 voice builder) -------------------------------
+    # -- arrangement (F7: extended write suite + pro read-back ports) --------
+
+    def get_arrangement_info(self, track_index: int = -1) -> dict:
+        """Arrangement clips + transport for one track or all (``-1``).
+        Read-only; extended base tool."""
+        return self.send_command("get_arrangement_info", {"track_index": track_index})
+
+    def get_cue_points(self) -> dict:
+        """All cue points (read-only; extended base tool)."""
+        return self.send_command("get_cue_points")
+
+    def get_full_arrangement(self) -> dict:
+        """Arrangement clips across all tracks (read-only). Ported from pro."""
+        return self.send_command("get_full_arrangement")
+
+    def get_arrangement_clips(self, track_index: int) -> dict:
+        """Arrangement clips for one track (read-only). Ported from pro."""
+        return self.send_command("get_arrangement_clips", {"track_index": track_index})
+
+    def create_arrangement_clip(self, track_index: int, position: float,
+                                length: float) -> dict:
+        """Create an empty MIDI clip on the arrangement timeline (beats).
+        NB: remote-script command string is ``create_arrangement_clip`` (the MCP
+        tool name is ``create_arrangement_midi_clip`` — porter rule §2.1)."""
+        return self.send_command("create_arrangement_clip", {
+            "track_index": track_index, "position": position, "length": length})
+
+    def duplicate_to_arrangement(self, track_index: int, clip_index: int,
+                                 destination_time: float) -> dict:
+        """Copy a Session clip onto the arrangement at ``destination_time``
+        (beats). Command string ``duplicate_to_arrangement`` (tool
+        ``duplicate_clip_to_arrangement``)."""
+        return self.send_command("duplicate_to_arrangement", {
+            "track_index": track_index, "clip_index": clip_index,
+            "destination_time": destination_time})
+
+    def set_arrangement_clip_property(self, track_index: int, clip_index: int,
+                                      property: str, value: Any) -> dict:
+        """Set a property (e.g. name) on an arrangement clip."""
+        return self.send_command("set_arrangement_clip_property", {
+            "track_index": track_index, "clip_index": clip_index,
+            "property": property, "value": value})
+
+    def create_cue_point(self, time: float, name: str = "") -> dict:
+        """Create a named cue point ("locator") at ``time`` beats."""
+        return self.send_command("create_cue_point", {"time": time, "name": name})
+
+    def play_arrangement(self, time: Optional[float] = None) -> dict:
+        """Start arrangement playback (optionally from ``time``). Ported from pro."""
+        params = {} if time is None else {"time": time}
+        return self.send_command("play_arrangement", params)
+
+    def set_back_to_arranger(self, value: bool = True) -> dict:
+        """Clear the "back to arranger" override after firing Session clips so the
+        arrangement plays as written (spec §F7). Ported from pro."""
+        return self.send_command("set_back_to_arranger", {"value": value})
+
+    def create_scene(self, index: int = -1) -> dict:
+        """Create a Session scene (Session-View fallback primitive, F7)."""
+        return self.send_command("create_scene", {"index": index})
+
+    def set_scene_name(self, scene_index: int, name: str) -> dict:
+        """Name a Session scene (Session-View fallback, F7)."""
+        return self.send_command("set_scene_name", {"scene_index": scene_index, "name": name})
+
+    # -- high-level confirmation (read-only; used by the F2 smoke test) ------
 
     def confirm(self) -> dict:
         """Read a full, non-destructive snapshot of the session and return a

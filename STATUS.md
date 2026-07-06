@@ -6,43 +6,60 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 6 — Automation Envelopes** (`feature/automation-envelopes`).
-      Live-independent parts built & unit-tested (pure curve generators —
-      linear/exp/s-curve/stepped/LFO with density control; envelope schema +
-      `automation` plan; named musical moves reusing the F5 writable surface;
-      clear→write→verify apply orchestration; client wrappers for the four
-      ported handlers; CLI; 26 F6 unit tests). `docs/automation.md`; evidence
-      plan covering all six target types under
-      `docs/evidence/automation-envelopes/`. Remaining = the **Mac checkpoint**:
-      port the envelope handlers + live write/read/clear round-trip
-      (`scripts/automate.py --apply-plan …`).
+- [ ] **Feature 7 — Arrangement Builder** (`feature/arrangement-builder`).
+      Live-independent parts built & unit-tested (section templates + exact
+      bar allocation, `arrangement` plan schema + validation, structure→plan
+      builder with density-driven track activation and named cues, place→verify
+      apply with Session-View fallback, client wrappers for the arrangement
+      write suite + pro read-back ports, CLI; 22 F7 unit tests).
+      `docs/arrangement.md`; a 64-bar `full` arrangement under
+      `docs/evidence/arrangement-builder/`. Remaining = the **Mac checkpoint**:
+      port the read-back trio + live placement round-trip
+      (`scripts/arrange.py --apply-plan …`).
 
 ## Next (queued)
 
 - [ ] Mac checkpoints (all deferred, build-here/run-Mac): F2 read-back,
       F3 apply, F4 remote-script port + clip round-trip, F5 voice apply,
-      F6 envelope port + envelope round-trip.
+      F6 envelope port + round-trip, F7 read-back port + arrangement round-trip.
 - [ ] Follow-up ports: `clear_clip_notes` (F4 in-place replace); mixer/send
       envelope handler (F6 automates sends/volume via the macro contract for now).
-- [ ] Feature 7 — Arrangement Builder (`feature/arrangement-builder`); section
-      plan → arrangement placement; port `get_full_arrangement`/
-      `get_arrangement_clips`/`play_arrangement` for read-back.
+- [ ] Feature 8 — Hardware MIDI (`feature/hardware-midi`); PC/CC from voice JSON,
+      arm/record ports, latency measurement. **Needs hardware + Mac** — most of
+      F8 is a manual/hardware checkpoint; build-machine side is thin.
+- [ ] Feature 9 — Export Pipeline (`feature/export-pipeline`); naming/manifest/
+      stem-grouping are Live-free; capture via `record_arrangement` is deferred.
+- [ ] Feature 10 — Demo Workflow (`feature/demo-workflow`); chains F3→F9 via
+      plan/apply; run log + package.
 - [ ] Push all branches + `main` to the git remote (need URL from user).
 - [ ] Merge chain when approved (held; do not merge yet):
       repo-audit → spec → ableton-connection → midi-generation → clip-editing
-      → voice-builder → automation-envelopes → `main`.
+      → voice-builder → automation-envelopes → arrangement-builder → `main`.
 
 ## Blocked / deferred
 
 - **F2 read-back**, **F3 apply**, **F4 remote-script port + clip round-trip**,
-  **F5 voice apply**, **F6 envelope port + round-trip** — need Ableton on the
-  Mac; deferred to Mac setup (build-here/run-Mac model).
+  **F5 voice apply**, **F6 envelope port + round-trip**, **F7 read-back port +
+  arrangement round-trip** — need Ableton on the Mac; deferred (build-here/run-Mac).
+- **F8 hardware** — needs a real synth + Mac + manual sound confirmation; the
+  build-machine side (PC/CC from voice JSON, plan) is thin. Likely the first
+  feature that is *mostly* a hardware checkpoint.
 - **Template-set ownership** (Open Decision 5) — deferred to template subsystem.
   The macro contract + `docs/macro-map.md` are produced (F5) and reused by F6;
   the template that implements them is what the F5/F6 live checkpoints still need.
 
 ## Done (recent)
 
+- **Feature 7 (build-machine parts)**: `ableton_ai.arrangement` — `sections`
+  (intro/build/dense/breakdown/end types + structures; `allocate_bars` sums
+  exactly on bar lines), `plan` (Section/Placement schema + validation:
+  contiguity, bar-math, placement-in-section, unique cues), `build`
+  (structure+clips→plan, density-driven track activation, named cue per
+  section), `apply` (Mac-deferred: place→cue→read-back coverage verify, ordered
+  named-scene Session-View fallback), client wrappers for the arrangement write
+  suite (porter-rule command strings) + pro read-back ports. 22 F7 unit tests
+  pass (153 total); `docs/arrangement.md`; 64-bar `full` arrangement under
+  `docs/evidence/arrangement-builder/`.
 - **Feature 6 (build-machine parts)**: `ableton_ai.automation` — `curves` (pure
   linear/exponential/s-curve/stepped/LFO generators, breakpoint-density control,
   monotonic-where-intended), `envelope` (target=macro/whitelisted-param,
@@ -86,4 +103,4 @@ _Keep this short. Move finished items to the Done section, then to
 
 ---
 
-_Last updated: 2026-07-06 — F6 build parts done; envelope port + round-trip deferred to Mac_
+_Last updated: 2026-07-06 — F7 build parts done; read-back port + arrangement round-trip deferred to Mac_

@@ -1,0 +1,231 @@
+{
+  "plan_kind": "arrangement",
+  "spec_version": 1,
+  "created_for": "full arrangement, 64 bars",
+  "tempo": 126.0,
+  "time_sig": [
+    4,
+    4
+  ],
+  "total_bars": 64,
+  "total_beats": 256.0,
+  "sections": [
+    {
+      "name": "intro",
+      "kind": "intro",
+      "density": "low",
+      "start_bar": 0,
+      "length_bars": 6,
+      "cue_name": "01 intro",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 0.0,
+          "length_beats": 24.0,
+          "name": "[AI] intro:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 0.0,
+          "length_beats": 24.0,
+          "name": "[AI] intro:bass"
+        }
+      ],
+      "automation_refs": []
+    },
+    {
+      "name": "build",
+      "kind": "build",
+      "density": "med",
+      "start_bar": 6,
+      "length_bars": 11,
+      "cue_name": "02 build",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 24.0,
+          "length_beats": 44.0,
+          "name": "[AI] build:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 24.0,
+          "length_beats": 44.0,
+          "name": "[AI] build:bass"
+        },
+        {
+          "track_index": 2,
+          "clip_index": 0,
+          "start_beats": 24.0,
+          "length_beats": 44.0,
+          "name": "[AI] build:chords"
+        }
+      ],
+      "automation_refs": []
+    },
+    {
+      "name": "dense",
+      "kind": "dense",
+      "density": "high",
+      "start_bar": 17,
+      "length_bars": 11,
+      "cue_name": "03 dense",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 68.0,
+          "length_beats": 44.0,
+          "name": "[AI] dense:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 68.0,
+          "length_beats": 44.0,
+          "name": "[AI] dense:bass"
+        },
+        {
+          "track_index": 2,
+          "clip_index": 0,
+          "start_beats": 68.0,
+          "length_beats": 44.0,
+          "name": "[AI] dense:chords"
+        },
+        {
+          "track_index": 3,
+          "clip_index": 0,
+          "start_beats": 68.0,
+          "length_beats": 44.0,
+          "name": "[AI] dense:lead"
+        }
+      ],
+      "automation_refs": []
+    },
+    {
+      "name": "breakdown",
+      "kind": "breakdown",
+      "density": "low",
+      "start_bar": 28,
+      "length_bars": 9,
+      "cue_name": "04 breakdown",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 112.0,
+          "length_beats": 36.0,
+          "name": "[AI] breakdown:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 112.0,
+          "length_beats": 36.0,
+          "name": "[AI] breakdown:bass"
+        }
+      ],
+      "automation_refs": []
+    },
+    {
+      "name": "build2",
+      "kind": "build",
+      "density": "med",
+      "start_bar": 37,
+      "length_bars": 9,
+      "cue_name": "05 build2",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 148.0,
+          "length_beats": 36.0,
+          "name": "[AI] build2:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 148.0,
+          "length_beats": 36.0,
+          "name": "[AI] build2:bass"
+        },
+        {
+          "track_index": 2,
+          "clip_index": 0,
+          "start_beats": 148.0,
+          "length_beats": 36.0,
+          "name": "[AI] build2:chords"
+        }
+      ],
+      "automation_refs": []
+    },
+    {
+      "name": "dense2",
+      "kind": "dense",
+      "density": "high",
+      "start_bar": 46,
+      "length_bars": 12,
+      "cue_name": "06 dense2",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 184.0,
+          "length_beats": 48.0,
+          "name": "[AI] dense2:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 184.0,
+          "length_beats": 48.0,
+          "name": "[AI] dense2:bass"
+        },
+        {
+          "track_index": 2,
+          "clip_index": 0,
+          "start_beats": 184.0,
+          "length_beats": 48.0,
+          "name": "[AI] dense2:chords"
+        },
+        {
+          "track_index": 3,
+          "clip_index": 0,
+          "start_beats": 184.0,
+          "length_beats": 48.0,
+          "name": "[AI] dense2:lead"
+        }
+      ],
+      "automation_refs": []
+    },
+    {
+      "name": "end",
+      "kind": "end",
+      "density": "low",
+      "start_bar": 58,
+      "length_bars": 6,
+      "cue_name": "07 end",
+      "placements": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "start_beats": 232.0,
+          "length_beats": 24.0,
+          "name": "[AI] end:drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "start_beats": 232.0,
+          "length_beats": 24.0,
+          "name": "[AI] end:bass"
+        }
+      ],
+      "automation_refs": []
+    }
+  ]
+}
