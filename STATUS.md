@@ -6,29 +6,35 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 9 — Export Pipeline** (`feature/export-pipeline`).
-      Live-independent parts built & unit-tested (stem grouping from the
-      arrangement, folder layout + convention names + versioning with a hard
-      no-overwrite guard, `export` plan schema, automatic manifest from real
-      WAVs via stdlib `wave` — duration/SR/bit-depth/peak/non-silence/sha256,
-      deferred record-based capture; 23 F9 unit tests). `docs/export.md`; export
-      plan + manifest under `docs/evidence/export-pipeline/`. Remaining = the
-      **Mac checkpoint**: record/resample capture (Decision 4) + the documented
-      manual render step, then `write_run_manifest`.
+- [x] **The entire build-machine side (F1–F10) is complete.** Every feature's
+      Live-independent layer is built, unit-tested (**206 unit tests pass**), and
+      documented, with committed evidence. What remains for each feature is its
+      **Mac/Live checkpoint** (apply + read-back) and the manual/hardware
+      checkpoints — all deferred to the build-here/run-Mac handoff.
+- [ ] **Feature 10 — Demo Workflow** (`feature/demo-workflow`) closed out the
+      build-machine side: `ableton_ai.workflow` (produce request schema +
+      orchestrator chaining F3→F9 via each feature's plan/apply builder — no
+      reimplementation — with run log, clean-halt on failure, byte-identical
+      reproducible replay, Mac-deferred `apply_run`); plugin package under
+      `plugins/producer/` (`plugin.json`, `/produce` command, `ableton-engineer`
+      agent, `produce` skill); `scripts/produce.py`. `docs/workflow.md`; a full
+      committed run under `docs/evidence/demo-workflow/`. 10 F10 unit tests.
+      Remaining = the **Mac checkpoint**: `--apply-run` + audio render.
 
 ## Next (queued)
 
-- [ ] Feature 10 — Demo Workflow (`feature/demo-workflow`); one command chains
-      F3→F9 via their plan/apply interfaces; run log in `plans/runs/`; package.
-- [ ] Mac checkpoints (all deferred, build-here/run-Mac): F2 read-back,
-      F3 apply, F4 clip round-trip, F5 voice apply, F6 envelope round-trip,
-      F7 arrangement round-trip, F8 HW record/patch/latency (+ manual sound
-      confirmation), F9 record-capture + render.
+- [ ] **Mac/Live checkpoints** (all deferred, build-here/run-Mac): F2 read-back,
+      F3 apply, F4 remote-script port + clip round-trip, F5 voice apply,
+      F6 envelope port + round-trip, F7 read-back port + arrangement round-trip,
+      F8 HW record/patch/latency (+ manual sound confirmation + routing template),
+      F9 record-capture + render, F10 `--apply-run` end-to-end.
 - [ ] Follow-up ports: `clear_clip_notes` (F4 in-place replace); mixer/send
       envelope handler (F6); M4L bridge for HW PC/CC delivery (F8, Decision 6).
 - [ ] Push all branches + `main` to the git remote (need URL from user).
 - [ ] Merge chain when approved (held; do not merge yet):
-      repo-audit → spec → … → hardware-midi → export-pipeline → `main`.
+      repo-audit → spec → ableton-connection → midi-generation → clip-editing →
+      voice-builder → automation-envelopes → arrangement-builder → hardware-midi
+      → export-pipeline → demo-workflow → `main`.
 
 ## Blocked / deferred
 
@@ -46,6 +52,15 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Done (recent)
 
+- **Feature 10 (build-machine parts)**: `ableton_ai.workflow` — `request`
+  (ProduceRequest: F3 core + optional voice/automation/arrangement/hardware_midi/
+  export, validated), `produce` (orchestrator chaining each feature's plan
+  builder → per-stage artifacts + run log under `plans/runs/`; clean-halt on
+  failure with the failing step named; byte-identical reproducible `replay`;
+  Mac-deferred `apply_run` dispatching to feature applies). Plugin package
+  `plugins/producer/` (plugin.json + `/produce` command + `ableton-engineer`
+  agent + `produce` skill); `scripts/produce.py`. 10 F10 unit tests (206 total);
+  `docs/workflow.md`; a full committed run under `docs/evidence/demo-workflow/`.
 - **Feature 9 (build-machine parts)**: `ableton_ai.export` — `grouping` (tracks→
   drums/bass/harmony/melody/fx, nothing dropped), `layout` (predictable tree +
   convention names + `next_version`/`ensure_no_overwrite`), `plan` (`export`
@@ -116,4 +131,4 @@ _Keep this short. Move finished items to the Done section, then to
 
 ---
 
-_Last updated: 2026-07-06 — F9 build parts done; record-capture + render deferred to Mac (Decision 4)_
+_Last updated: 2026-07-06 — F1–F10 build-machine side COMPLETE (206 unit tests); all Live/Mac + manual checkpoints deferred to the run-on-Mac handoff_

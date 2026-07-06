@@ -1,0 +1,31 @@
+{
+  "channel": 1,
+  "message_count": 2,
+  "messages": [
+    {
+      "kind": "program_change",
+      "channel": 1,
+      "data": [
+        12
+      ],
+      "bytes": [
+        192,
+        12
+      ]
+    },
+    {
+      "kind": "control_change",
+      "channel": 1,
+      "data": [
+        74,
+        40
+      ],
+      "bytes": [
+        176,
+        74,
+        40
+      ]
+    }
+  ],
+  "delivery": "via M4L bridge (Decision 6); sound/patch change is a manual confirmation checkpoint (spec \u00a78)"
+}

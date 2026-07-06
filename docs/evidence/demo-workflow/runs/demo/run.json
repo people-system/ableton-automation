@@ -1,0 +1,152 @@
+{
+  "run_id": "demo",
+  "status": "completed",
+  "created_for": "minimal techno",
+  "request": {
+    "key": "D",
+    "scale": "minor",
+    "tempo": 126,
+    "mood": "moody",
+    "style": "minimal techno",
+    "density": "med",
+    "length_bars": 8,
+    "structure": "AB",
+    "variation_count": 2,
+    "date": "20260706",
+    "project": "ableton_ai",
+    "voice": [
+      {
+        "name": "warm_bass",
+        "description": "warm gritty analog bass, dark and plucky"
+      }
+    ],
+    "arrangement": {
+      "structure": "basic",
+      "bars": 32,
+      "tracks": [
+        {
+          "track_index": 0,
+          "clip_index": 0,
+          "name": "drums"
+        },
+        {
+          "track_index": 1,
+          "clip_index": 0,
+          "name": "bass"
+        },
+        {
+          "track_index": 2,
+          "clip_index": 0,
+          "name": "chords"
+        },
+        {
+          "track_index": 3,
+          "clip_index": 0,
+          "name": "lead"
+        }
+      ]
+    },
+    "automation": {
+      "moves": [
+        "filter_sweep",
+        "reverb_send"
+      ],
+      "clip_beats": 32
+    },
+    "hardware_midi": {
+      "program_change": 12,
+      "cc": [
+        {
+          "num": 74,
+          "value": 40
+        }
+      ],
+      "channel": 1
+    },
+    "export": {
+      "mix": true
+    }
+  },
+  "stages_requested": [
+    "voice",
+    "arrangement",
+    "automation",
+    "hardware_midi",
+    "export"
+  ],
+  "steps": [
+    {
+      "plan_kind": "generation",
+      "artifact": "docs/evidence/demo-workflow/runs/demo/generation_plan.json",
+      "verification": {
+        "clips": 3,
+        "min_pairwise_distance": 1.0
+      },
+      "feature": "F3",
+      "name": "generation",
+      "status": "ok",
+      "ms": 1.87
+    },
+    {
+      "plan_kind": "voice",
+      "artifact": [
+        "docs/evidence/demo-workflow/runs/demo/voice_warm_bass.json"
+      ],
+      "verification": {
+        "count": 1
+      },
+      "feature": "F5",
+      "name": "voice",
+      "status": "ok",
+      "ms": 0.32
+    },
+    {
+      "plan_kind": "automation",
+      "artifact": "docs/evidence/demo-workflow/runs/demo/automation_plan.json",
+      "verification": {
+        "envelopes": 2
+      },
+      "feature": "F6",
+      "name": "automation",
+      "status": "ok",
+      "ms": 0.25
+    },
+    {
+      "plan_kind": "arrangement",
+      "artifact": "docs/evidence/demo-workflow/runs/demo/arrangement_plan.json",
+      "verification": {
+        "sections": 5,
+        "total_bars": 32
+      },
+      "feature": "F7",
+      "name": "arrangement",
+      "status": "ok",
+      "ms": 0.27
+    },
+    {
+      "plan_kind": "hardware",
+      "artifact": "docs/evidence/demo-workflow/runs/demo/hardware_patch.json",
+      "verification": {
+        "messages": 2
+      },
+      "feature": "F8",
+      "name": "hardware",
+      "status": "ok",
+      "ms": 0.13
+    },
+    {
+      "plan_kind": "export",
+      "artifact": "docs/evidence/demo-workflow/runs/demo/export_plan.json",
+      "verification": {
+        "stems": 4,
+        "mix": true
+      },
+      "feature": "F9",
+      "name": "export",
+      "status": "ok",
+      "ms": 0.29
+    }
+  ],
+  "failed_step": null,
+  "artifacts_dir": "docs/evidence/demo-workflow/runs/demo"
+}

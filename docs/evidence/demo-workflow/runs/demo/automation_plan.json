@@ -1,0 +1,162 @@
+{
+  "plan_kind": "automation",
+  "spec_version": 1,
+  "created_for": "F10 automation",
+  "clip_ref": {},
+  "clip_length_beats": 32.0,
+  "idempotent": "replace (clear then rewrite; never stack)",
+  "envelopes": [
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M1",
+        "name": "Brightness"
+      },
+      "curve_name": "s_curve",
+      "rationale": "open the filter with a settling s-curve (build-up)",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.2
+        },
+        {
+          "time_beats": 2.133333,
+          "value": 0.208919
+        },
+        {
+          "time_beats": 4.266667,
+          "value": 0.234015
+        },
+        {
+          "time_beats": 6.4,
+          "value": 0.2728
+        },
+        {
+          "time_beats": 8.533333,
+          "value": 0.322785
+        },
+        {
+          "time_beats": 10.666667,
+          "value": 0.381481
+        },
+        {
+          "time_beats": 12.8,
+          "value": 0.4464
+        },
+        {
+          "time_beats": 14.933333,
+          "value": 0.515052
+        },
+        {
+          "time_beats": 17.066667,
+          "value": 0.584948
+        },
+        {
+          "time_beats": 19.2,
+          "value": 0.6536
+        },
+        {
+          "time_beats": 21.333333,
+          "value": 0.718519
+        },
+        {
+          "time_beats": 23.466667,
+          "value": 0.777215
+        },
+        {
+          "time_beats": 25.6,
+          "value": 0.8272
+        },
+        {
+          "time_beats": 27.733333,
+          "value": 0.865985
+        },
+        {
+          "time_beats": 29.866667,
+          "value": 0.891081
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "target": {
+        "kind": "macro",
+        "id": "M7",
+        "name": "Space"
+      },
+      "curve_name": "exponential",
+      "rationale": "exponential reverb-send swell (swelling space)",
+      "clip_length_beats": 32.0,
+      "breakpoints": [
+        {
+          "time_beats": 0.0,
+          "value": 0.05
+        },
+        {
+          "time_beats": 2.133333,
+          "value": 0.050861
+        },
+        {
+          "time_beats": 4.266667,
+          "value": 0.054869
+        },
+        {
+          "time_beats": 6.4,
+          "value": 0.063416
+        },
+        {
+          "time_beats": 8.533333,
+          "value": 0.077541
+        },
+        {
+          "time_beats": 10.666667,
+          "value": 0.098113
+        },
+        {
+          "time_beats": 12.8,
+          "value": 0.125895
+        },
+        {
+          "time_beats": 14.933333,
+          "value": 0.161578
+        },
+        {
+          "time_beats": 17.066667,
+          "value": 0.205797
+        },
+        {
+          "time_beats": 19.2,
+          "value": 0.259141
+        },
+        {
+          "time_beats": 21.333333,
+          "value": 0.322166
+        },
+        {
+          "time_beats": 23.466667,
+          "value": 0.395394
+        },
+        {
+          "time_beats": 25.6,
+          "value": 0.479325
+        },
+        {
+          "time_beats": 27.733333,
+          "value": 0.574435
+        },
+        {
+          "time_beats": 29.866667,
+          "value": 0.68118
+        },
+        {
+          "time_beats": 32.0,
+          "value": 0.8
+        }
+      ]
+    }
+  ]
+}

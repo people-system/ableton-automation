@@ -1,0 +1,55 @@
+{
+  "voice_name": "warm_bass",
+  "spec_version": 1,
+  "description": "warm gritty analog bass, dark and plucky",
+  "moves": [
+    {
+      "target": "macro",
+      "id": "M1",
+      "name": "Brightness",
+      "value": 0.3,
+      "rationale": "warm -> soften highs; dark -> cutoff down"
+    },
+    {
+      "target": "macro",
+      "id": "M2",
+      "name": "Texture",
+      "value": 0.7,
+      "rationale": "gritty -> texture up"
+    },
+    {
+      "target": "macro",
+      "id": "M3",
+      "name": "Attack",
+      "value": 0.12,
+      "rationale": "plucky -> fast attack"
+    },
+    {
+      "target": "macro",
+      "id": "M4",
+      "name": "Release",
+      "value": 0.25,
+      "rationale": "plucky -> short tail"
+    },
+    {
+      "target": "macro",
+      "id": "M6",
+      "name": "Drive",
+      "value": 0.7,
+      "rationale": "gritty -> drive up"
+    },
+    {
+      "target": "macro",
+      "id": "M8",
+      "name": "Character",
+      "value": 0.69,
+      "rationale": "warm -> vintage character; analog -> character up"
+    }
+  ],
+  "unmapped": [
+    {
+      "request": "bass",
+      "suggestion": "aggressive, ambient, breathy"
+    }
+  ]
+}

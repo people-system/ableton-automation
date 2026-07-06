@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "ableton-ai-producer",
+  "version": "1.0.0",
+  "description": "Deterministic, auditable Ableton production pipeline: one request chains MIDI generation, voice design, automation, arrangement, hardware MIDI, and export through plan/apply interfaces. Build the plans anywhere; apply them on the Mac with Live.",
+  "author": {
+    "name": "ableton-automation"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ableton",
+    "ableton-live",
+    "midi",
+    "automation",
+    "arrangement",
+    "stems",
+    "plan-apply"
+  ],
+  "commands": "./commands",
+  "skills": "./skills",
+  "agents": "./agents"
+}

@@ -1,0 +1,69 @@
+{
+  "manifest_version": 1,
+  "project": "ableton_ai",
+  "date": "20260706",
+  "file_count": 5,
+  "all_non_silent": true,
+  "files": [
+    {
+      "file": "ableton_ai_20260706_126bpm_Dmin_drums_v1.wav",
+      "path": "docs/evidence/demo-workflow/_render/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_drums_v1.wav",
+      "duration_seconds": 1.0,
+      "sample_rate": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "peak": 0.499969,
+      "non_silent": true,
+      "sha256": "53993a94e74b5acd0ea1787c62df5c618ae5b03fc8880de4bfe03ccda7e6292e",
+      "bytes": 88244
+    },
+    {
+      "file": "ableton_ai_20260706_126bpm_Dmin_bass_v1.wav",
+      "path": "docs/evidence/demo-workflow/_render/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_bass_v1.wav",
+      "duration_seconds": 1.0,
+      "sample_rate": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "peak": 0.499969,
+      "non_silent": true,
+      "sha256": "6c30a61c8d820b1de7c807d84cfc53fc5f4b00bba5de7d372e2b4df4167fb475",
+      "bytes": 88244
+    },
+    {
+      "file": "ableton_ai_20260706_126bpm_Dmin_harmony_v1.wav",
+      "path": "docs/evidence/demo-workflow/_render/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_harmony_v1.wav",
+      "duration_seconds": 1.0,
+      "sample_rate": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "peak": 0.499969,
+      "non_silent": true,
+      "sha256": "c5f3a19cd7e043147381667a0c2d50106b7dbeb25671ab61ca628f3d9426988c",
+      "bytes": 88244
+    },
+    {
+      "file": "ableton_ai_20260706_126bpm_Dmin_melody_v1.wav",
+      "path": "docs/evidence/demo-workflow/_render/ableton_ai/20260706/stems/ableton_ai_20260706_126bpm_Dmin_melody_v1.wav",
+      "duration_seconds": 1.0,
+      "sample_rate": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "peak": 0.499969,
+      "non_silent": true,
+      "sha256": "9ea395778438933bc03e18066430852f7982fd2cc58dbfebc81aefdc2c3a953c",
+      "bytes": 88244
+    },
+    {
+      "file": "ableton_ai_20260706_126bpm_Dmin_mix_v1.wav",
+      "path": "docs/evidence/demo-workflow/_render/ableton_ai/20260706/mix/ableton_ai_20260706_126bpm_Dmin_mix_v1.wav",
+      "duration_seconds": 1.0,
+      "sample_rate": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "peak": 0.499969,
+      "non_silent": true,
+      "sha256": "43622710d272f727880621558ca2e383ec5c6c37000c7a8974d9d7d186e5f360",
+      "bytes": 88244
+    }
+  ]
+}
