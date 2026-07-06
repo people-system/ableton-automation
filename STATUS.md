@@ -6,37 +6,43 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 2 — Ableton Connection** (`feature/ableton-connection`).
-      Live-independent parts built & unit-tested on this machine. Remaining =
-      the **live read-back checkpoint on the Mac** (run
-      `tests/integration/smoke_connection.py`; capture under
-      `docs/evidence/ableton-connection/`). Deferred until the Mac is set up.
+- [ ] **Feature 3 — MIDI Generation** (`feature/midi-generation`).
+      Live-independent parts built & unit-tested (schema, theory, deterministic
+      generator, metrics, naming, plan). Remaining = the **apply-to-Live
+      checkpoint on the Mac** (`scripts/generate_midi.py --apply-plan …`;
+      capture under `docs/evidence/midi-generation/`).
 
 ## Next (queued)
 
-- [ ] Run the Mac live checkpoint → then F2 fully done.
-- [ ] Feature 3 — MIDI Generation (`feature/midi-generation`).
-- [ ] Merge chain when approved (held per user; do not merge yet):
-      `feature/repo-audit` → `feature/spec` → `feature/ableton-connection` → `main`.
+- [ ] Mac checkpoints: F2 read-back + F3 apply → then both fully done.
+- [ ] Feature 4 — Clip Editing (`feature/clip-editing`); first task = port
+      `get_clip_notes` et al. from pro (ADR-0001).
+- [ ] Push all branches + `main` to the git remote (need URL from user).
+- [ ] Merge chain when approved (held; do not merge yet):
+      repo-audit → spec → ableton-connection → midi-generation → `main`.
 
 ## Blocked / deferred
 
-- **F2 live read-back** — needs Ableton on the Mac; deferred to Mac setup.
+- **F2 live read-back** & **F3 apply-to-Live** — need Ableton on the Mac;
+  deferred to Mac setup (build-here/run-Mac model).
 - **Template-set ownership** (Open Decision 5) — deferred to template subsystem
   (F5). Not a blocker.
 
 ## Done (recent)
 
-- **Feature 2 (build-machine parts)**: `ableton_ai.ableton_client` (portable
-  stdlib socket wrapper — bounded connect, error taxonomy, no retry loop,
-  non-destructive read helpers + `confirm()`); 17 unit tests (fake sockets,
-  all F2 error paths + non-destructive assertion) passing; Mac smoke test;
-  `docs/connection.md`; `pyproject.toml`. Smoke test fails fast (0.04s) with a
-  one-line diagnosis when Live is down.
-- **`docs/spec.md`** approved (reviewer decisions folded in).
-- **Feature 1 — Repo Audit** complete: `docs/repo-audit.md` + ADR `0001`.
+- **Feature 3 (build-machine parts)**: `ableton_ai.midi` — theory/conformity +
+  bar-beat, MIDI IR, GenerationSpec + structure-normalize, versioned mood/style
+  lexicon, deterministic seeded generator (100% key-conformant, density-driven,
+  distinct-but-related variations), density/variation-distance metrics, naming
+  convention (`ableton_ai`), idempotent plan build/save/load, and a ready-to-run
+  (not executed) apply step + `scripts/generate_midi.py`. 40 F3 unit tests pass;
+  sample plan committed under `docs/evidence/midi-generation/`.
+- **Feature 2 (build-machine parts)**: `ableton_ai.ableton_client` wrapper +
+  17 unit tests; Mac smoke test; `docs/connection.md`. Fails fast (0.04s) when
+  Live is down.
+- **`docs/spec.md`** approved. **Feature 1 — Repo Audit** + ADR `0001`.
 - Git init; scaffold on `main`; artifact dirs; `repos/` gitignored.
 
 ---
 
-_Last updated: 2026-07-06 — F2 build parts done; live checkpoint deferred to Mac_
+_Last updated: 2026-07-06 — F3 build parts done; apply checkpoint deferred to Mac_
