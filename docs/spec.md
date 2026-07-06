@@ -1,14 +1,15 @@
 # ableton-automation — v1 Specification
 
-- **Status:** draft, awaiting review & approval
+- **Status:** approved (2026-07-06) — reviewer decisions folded in, see §12
 - **Date:** 2026-07-06
 - **Branch:** `feature/spec` (stacked on `feature/repo-audit`)
 - **Source of truth:** `docs/repo-audit.md` (capabilities, ports, gaps, decisions).
   This spec must not contradict the audit; where it did, the audit wins and this
   doc was corrected.
 
-> **Approval gate:** Feature 2 does not begin until this spec is reviewed and
-> approved. Open questions are collected in §12.
+> **Approved.** Reviewer decisions are recorded in §12. Feature 2 may proceed,
+> gated on one condition: **confirm the Ableton MCP connection + read-back works
+> without modifying any user content** before building past that point.
 
 ---
 
@@ -154,6 +155,8 @@ operates on these; only the apply step touches Live.
 
 ### 4.5 Naming convention (from Feature 3 onward)
 `{project}_{yyyymmdd}_{bpm}bpm_{key}_{descriptor}_v{n}`
+- **`{project}` = `ableton_ai`** (fixed v1 token). Example:
+  `ableton_ai_20260706_126bpm_Dmin_bassline_v1`.
 - Applied to clips, tracks (where sensible), and export files.
 - Regex-checkable; unit-tested. Enforced at export prep (F9) with a logged diff.
 
@@ -365,7 +368,26 @@ Acceptance Criteria (AC) pass. F1 (repo audit) is complete on `feature/repo-audi
   saved plans matches original session structure.
 - **Package:** plugin-style layout (command docs + skill files + agent def)
   following `producer-plugin/plugins/producer/` (`plugin.json`, `commands/`,
-  `agents/ableton-engineer.md`). Public request schema = top-level API.
+  `agents/ableton-engineer.md`).
+- **Public request schema (top-level API):** the **F3 prompt schema is the
+  required core** (key, scale, tempo, mood, style, density, length_bars,
+  structure, variation_count). Five **optional** sub-objects extend it; omitted
+  ⇒ that stage runs with defaults or is skipped:
+  ```jsonc
+  {
+    // --- core (required, = F3 prompt schema) ---
+    "key": "F", "scale": "minor", "tempo": 78, "mood": "warm",
+    "style": "ambient dub", "density": "low", "length_bars": 64,
+    "structure": "motif+development", "variation_count": 2,
+
+    // --- optional stage extensions ---
+    "voice":         { /* F5 voice description(s) per track */ },
+    "arrangement":   { /* F7 sections + duration, e.g. "2 min" */ },
+    "hardware_midi": { /* F8 which part → HW, program_change/CC */ },
+    "automation":    { /* F6 moves: sweeps/swells/fades */ },
+    "export":        { /* F9 stems grouping + mix on/off */ }
+  }
+  ```
 - **Borrow:** producer-plugin layout + command structure; extended
   `ableton-songwriter.md` command template; ableton-skills `producer-mode`;
   ChatM4L **deferred** (v2 in-Live chat UX).
@@ -405,12 +427,13 @@ All other steps run unattended.
 - `write_midi.js` is at `producer-plugin/max-for-live/` (repo root).
 - Remote-script command strings ≠ MCP tool names (§2.1 porter rule).
 
-## 12. Open questions for reviewer
-1. **Spec location:** placed at `docs/spec.md` per instruction; repo convention
-   (`AGENTS.md`) points active specs to `docs/specs/`. Keep at `docs/spec.md` as
-   the master spec and use `docs/specs/` for per-feature detail later? (assumed
-   yes)
-2. **Project name token** for the naming convention (`{project}_…`) — what string?
-3. **Demo `/produce` request schema** (F10) is the public API — approve the F3
-   prompt schema (§F3) as its core, or expand?
-4. Anything in scope §1 to add/remove before F2 starts.
+## 12. Reviewer decisions (resolved 2026-07-06)
+1. **Spec location:** `docs/spec.md` is the **master spec**; `docs/specs/` is for
+   **per-feature specs later**. ✅
+2. **Project token:** `{project}` = **`ableton_ai`** (§4.5). ✅
+3. **F10 public API:** F3 prompt schema is the **required core**, plus optional
+   `voice`, `arrangement`, `hardware_midi`, `automation`, `export` sub-objects
+   (§F10). ✅
+4. **Scope:** no changes before F2. ✅
+5. **F2 gate:** proceed to Feature 2 only after confirming the Ableton
+   connection + read-back works **without modifying user content**. ✅
