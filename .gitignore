@@ -1,0 +1,27 @@
+# Agent / runtime noise
+logs/
+tmp/
+*.log
+
+# Reference repos — local resource, pinned by commit hash in docs/repo-audit.md
+repos/
+
+# Secrets & local config
+.env
+.env.*
+*.local
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Common build / dependency dirs
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+# dist/
+# build/
