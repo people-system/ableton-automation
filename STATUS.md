@@ -6,16 +6,25 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] _Nothing yet. Add the current task here._
+- [ ] _Nothing in progress. Feature 1 done — merge `feature/repo-audit` to
+      `main`, then pick the next item below._
 
 ## Next (queued)
 
-- [ ] _Upcoming work._
+- [ ] Derive `docs/specs/spec.md` from the Gherkin outline (audit confirmed its
+      assumptions; corrections in `docs/repo-audit.md` §6).
+- [ ] **User decision needed:** Open Decision 5 — template-set ownership
+      (committed `.als` vs scripted `ableton-init` build). See `repo-audit.md` §5.
+- [ ] Feature 2 — Ableton Connection (`feature/ableton-connection`).
 
 ## Done (recent)
 
-- _Completed items. Prune periodically._
+- **Feature 1 — Repo Audit** complete: `docs/repo-audit.md` (8 repos pinned +
+  reuse matrix + gaps + Open Decisions) and ADR `0001` (single-server + port
+  strategy). Read-only, zero code copied.
+- Initialized project Git repo; committed scaffold on `main`.
+- Scaffolded Feature 1 artifact dirs; gitignored `repos/`.
 
 ---
 
-_Last updated: initialized by aginit_
+_Last updated: 2026-07-06 — Feature 1 in progress_
