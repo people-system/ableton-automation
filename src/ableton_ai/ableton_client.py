@@ -54,6 +54,8 @@ MODIFYING_COMMANDS = frozenset({
     # F4 ports from ableton-mcp-pro (clip editing). `get_clip_notes` /
     # `get_arrangement_clip_notes` are reads and stay on the short timeout.
     "duplicate_clip", "set_clip_loop", "undo", "redo",
+    # F5 voice builder: single write is extended-native; batch is a pro port.
+    "batch_set_device_parameters",
 })
 
 _DOC = "See docs/connection.md."
@@ -315,6 +317,39 @@ class AbletonClient:
     def redo(self) -> dict:
         """Redo the last undone Live action (F4 port)."""
         return self.send_command("redo")
+
+    # -- device parameters (F5 voice builder) -------------------------------
+
+    def set_device_parameter(self, track_index: int, device_index: int, *,
+                             parameter_name: Optional[str] = None,
+                             parameter_index: Optional[int] = None,
+                             value: float = 0.0,
+                             chain_index: Optional[int] = None) -> dict:
+        """Set one device parameter to a **normalized** value (0..1), by name or
+        index. Reply carries ``display_value`` (used for F5 display-value
+        verification), ``new_value`` (normalized), and ``clamped``. Extended
+        base tool — no port needed."""
+        params: dict[str, Any] = {"track_index": track_index,
+                                  "device_index": device_index, "value": value}
+        if parameter_name is not None:
+            params["parameter_name"] = parameter_name
+        if parameter_index is not None:
+            params["parameter_index"] = parameter_index
+        if chain_index is not None:
+            params["chain_index"] = chain_index
+        return self.send_command("set_device_parameter", params)
+
+    def batch_set_device_parameters(self, track_index: int, device_index: int,
+                                    parameter_indices: list[int],
+                                    values: list[float]) -> dict:
+        """Set several device parameters at once (normalized values), addressed
+        by index. Bulk path ported from ableton-mcp-pro; the per-parameter
+        :meth:`set_device_parameter` is preferred where display-value
+        verification is needed. See docs/voice-builder notes."""
+        return self.send_command("batch_set_device_parameters", {
+            "track_index": track_index, "device_index": device_index,
+            "parameter_indices": parameter_indices, "values": values,
+        })
 
     # -- high-level confirmation (read-only; used by the F2 smoke test) ------
 

@@ -6,37 +6,52 @@ _Keep this short. Move finished items to the Done section, then to
 
 ## Now (in progress)
 
-- [ ] **Feature 4 — Clip Editing** (`feature/clip-editing`).
-      Live-independent parts built & unit-tested (pure IR edits, clip read-back
-      parser, client command wrappers, edit-apply orchestration, CLI, 25 F4
-      unit tests). Remaining = the **Mac checkpoints**: (a) port the six pro
-      handlers into the extended remote script; (b) live read→edit→write→
-      read-back round-trip (`scripts/edit_clip.py --apply …`; capture under
-      `docs/evidence/clip-editing/`). Both documented in `docs/clip-editing.md`.
+- [ ] **Feature 5 — Voice Builder** (`feature/voice-builder`).
+      Live-independent parts built & unit-tested (8-macro contract + write
+      whitelist, versioned descriptor lexicon data file, Voice JSON schema +
+      save/load, description→plan builder with unmapped flagging, voice-apply
+      orchestration, client device-param wrappers, CLI, 23 F5 unit tests).
+      Produced `docs/macro-map.md` (the macro contract) + 3 voices under
+      `docs/evidence/voice-builder/`. Remaining = the **Mac checkpoint**: apply
+      a voice onto a template rack, verified by display-value + read-back
+      (`scripts/build_voice.py --apply …`) — needs a template whose macros are
+      renamed to the contract (template ownership still deferred, Decision 5).
 
 ## Next (queued)
 
 - [ ] Mac checkpoints (all deferred, build-here/run-Mac): F2 read-back,
-      F3 apply, F4 remote-script port + clip round-trip.
+      F3 apply, F4 remote-script port + clip round-trip, F5 voice apply.
 - [ ] Follow-up port: `clear_clip_notes`/`remove_notes_extended` for true
       in-place clip replace (F4 currently writes edits to a fresh `[AI] ` slot).
-- [ ] Feature 5 — Voice Builder (`feature/voice-builder`); produces the macro
-      contract + `docs/macro-map.md`, port `batch_set_device_parameters`.
+- [ ] Feature 6 — Automation Envelopes (`feature/automation-envelopes`);
+      smoke-test extended `manage_clip_automation`, then port pro's envelope
+      trio + `set_send_level`; curve generators as pure functions.
 - [ ] Push all branches + `main` to the git remote (need URL from user).
 - [ ] Merge chain when approved (held; do not merge yet):
       repo-audit → spec → ableton-connection → midi-generation → clip-editing
-      → `main`.
+      → voice-builder → `main`.
 
 ## Blocked / deferred
 
-- **F2 live read-back**, **F3 apply-to-Live**, **F4 remote-script port +
-  clip round-trip** — need Ableton on the Mac; deferred to Mac setup
+- **F2 read-back**, **F3 apply**, **F4 remote-script port + clip round-trip**,
+  **F5 voice apply** — need Ableton on the Mac; deferred to Mac setup
   (build-here/run-Mac model).
-- **Template-set ownership** (Open Decision 5) — deferred to template subsystem
-  (F5). Not a blocker.
+- **Template-set ownership** (Open Decision 5) — deferred to template subsystem.
+  The macro contract + `docs/macro-map.md` are produced (F5); the template that
+  implements them is the only piece the F5 live checkpoint still needs.
 
 ## Done (recent)
 
+- **Feature 5 (build-machine parts)**: `ableton_ai.voice` — `macros` (8-macro
+  contract §4.6 + writable whitelist, "no blind VST editing" enforced),
+  `descriptors.json` + `lexicon` (versioned descriptor→macro data, seeded from
+  LivePilot device-knowledge), `voice` (Voice/Move/Unmapped/Hardware schema,
+  save/load, reload-within-tolerance), `build` (description→inspectable plan,
+  unmapped flagging), `apply` (Mac-deferred: normalized writes by macro name +
+  display-value & read-back verify, unmapped never applied), client
+  device-param wrappers (+ `batch_set_device_parameters` port), CLI. 23 F5 unit
+  tests pass (105 total); `docs/macro-map.md`; 3 voices under
+  `docs/evidence/voice-builder/`.
 - **Feature 4 (build-machine parts)**: `ableton_ai.midi.edit` (pure quantize/
   swing/humanize/transpose[chromatic+diatonic]/set-length/loop — non-mutating,
   in-scale-safe), `readback` (pro `get_clip_notes` reply → IR; lossless
@@ -60,4 +75,4 @@ _Keep this short. Move finished items to the Done section, then to
 
 ---
 
-_Last updated: 2026-07-06 — F4 build parts done; remote-script port + clip round-trip deferred to Mac_
+_Last updated: 2026-07-06 — F5 build parts done; voice apply deferred to Mac (needs template rack)_

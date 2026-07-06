@@ -1,0 +1,70 @@
+{
+  "voice_name": "ambient_glass_pad",
+  "spec_version": 1,
+  "description": "bright metallic glass pad, spacious and animated, vintage, with some splorpy shimmer",
+  "moves": [
+    {
+      "target": "macro",
+      "id": "M1",
+      "name": "Brightness",
+      "value": 0.8,
+      "rationale": "bright -> cutoff up"
+    },
+    {
+      "target": "macro",
+      "id": "M2",
+      "name": "Texture",
+      "value": 0.6,
+      "rationale": "metallic -> texture up"
+    },
+    {
+      "target": "macro",
+      "id": "M3",
+      "name": "Attack",
+      "value": 0.7,
+      "rationale": "pad -> slow swell"
+    },
+    {
+      "target": "macro",
+      "id": "M4",
+      "name": "Release",
+      "value": 0.78,
+      "rationale": "pad -> long tail"
+    },
+    {
+      "target": "macro",
+      "id": "M5",
+      "name": "Motion",
+      "value": 0.7,
+      "rationale": "animated -> motion up"
+    },
+    {
+      "target": "macro",
+      "id": "M7",
+      "name": "Space",
+      "value": 0.72,
+      "rationale": "spacious -> space up"
+    },
+    {
+      "target": "macro",
+      "id": "M8",
+      "name": "Character",
+      "value": 0.71,
+      "rationale": "metallic -> character up; vintage -> character up"
+    }
+  ],
+  "unmapped": [
+    {
+      "request": "glass",
+      "suggestion": "aggressive, analog, digital"
+    },
+    {
+      "request": "splorpy",
+      "suggestion": "close, distorted, noisy"
+    },
+    {
+      "request": "shimmer",
+      "suggestion": "screaming, aggressive, distorted"
+    }
+  ]
+}

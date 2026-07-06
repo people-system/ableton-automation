@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "contract_version": 1,
+  "source": "Seeded from LivePilot device-knowledge/* (MIT). Words map to the 8-macro contract (docs/macro-map.md); values are normalized 0..1.",
+  "descriptors": {
+    "bright": [{"macro": "M1", "value": 0.8, "technique": "raise filter cutoff", "rationale": "bright -> cutoff up"}],
+    "brilliant": [{"macro": "M1", "value": 0.85, "technique": "raise filter cutoff", "rationale": "brilliant -> cutoff high"}],
+    "open": [{"macro": "M1", "value": 0.72, "technique": "raise filter cutoff", "rationale": "open -> cutoff up"}],
+    "dark": [{"macro": "M1", "value": 0.22, "technique": "lower filter cutoff", "rationale": "dark -> cutoff down"}],
+    "muffled": [{"macro": "M1", "value": 0.15, "technique": "lower filter cutoff", "rationale": "muffled -> cutoff low"}],
+    "warm": [
+      {"macro": "M1", "value": 0.38, "technique": "gentle low-pass", "rationale": "warm -> soften highs"},
+      {"macro": "M8", "value": 0.68, "technique": "analog character", "rationale": "warm -> vintage character"}
+    ],
+    "breathy": [{"macro": "M2", "value": 0.72, "technique": "add noise/air layer", "rationale": "breathy -> texture up"}],
+    "airy": [{"macro": "M2", "value": 0.66, "technique": "add air/noise", "rationale": "airy -> texture up"}],
+    "textured": [{"macro": "M2", "value": 0.75, "technique": "noise + position spread", "rationale": "textured -> texture up"}],
+    "gritty": [
+      {"macro": "M2", "value": 0.7, "technique": "noise layer", "rationale": "gritty -> texture up"},
+      {"macro": "M6", "value": 0.7, "technique": "saturation", "rationale": "gritty -> drive up"}
+    ],
+    "noisy": [{"macro": "M2", "value": 0.8, "technique": "noise gain up", "rationale": "noisy -> texture up"}],
+    "clean": [
+      {"macro": "M2", "value": 0.12, "technique": "remove noise layer", "rationale": "clean -> texture down"},
+      {"macro": "M8", "value": 0.2, "technique": "digital/neutral character", "rationale": "clean -> low character"}
+    ],
+    "plucky": [
+      {"macro": "M3", "value": 0.12, "technique": "short attack", "rationale": "plucky -> fast attack"},
+      {"macro": "M4", "value": 0.25, "technique": "short release", "rationale": "plucky -> short tail"}
+    ],
+    "punchy": [{"macro": "M3", "value": 0.1, "technique": "short attack", "rationale": "punchy -> sharp transient"}],
+    "percussive": [{"macro": "M3", "value": 0.1, "technique": "short attack", "rationale": "percussive -> fast attack"}],
+    "soft": [
+      {"macro": "M3", "value": 0.6, "technique": "slow attack", "rationale": "soft -> gentle attack"},
+      {"macro": "M6", "value": 0.15, "technique": "reduce drive", "rationale": "soft -> low drive"}
+    ],
+    "pad": [
+      {"macro": "M3", "value": 0.7, "technique": "slow attack", "rationale": "pad -> slow swell"},
+      {"macro": "M4", "value": 0.78, "technique": "long release", "rationale": "pad -> long tail"}
+    ],
+    "sustained": [{"macro": "M4", "value": 0.8, "technique": "long release", "rationale": "sustained -> long tail"}],
+    "staccato": [{"macro": "M4", "value": 0.12, "technique": "short release", "rationale": "staccato -> short tail"}],
+    "evolving": [{"macro": "M5", "value": 0.72, "technique": "slow LFO to timbre", "rationale": "evolving -> motion up"}],
+    "moving": [{"macro": "M5", "value": 0.65, "technique": "LFO modulation", "rationale": "moving -> motion up"}],
+    "animated": [{"macro": "M5", "value": 0.7, "technique": "LFO/cyclic env", "rationale": "animated -> motion up"}],
+    "static": [{"macro": "M5", "value": 0.08, "technique": "minimal modulation", "rationale": "static -> motion down"}],
+    "still": [{"macro": "M5", "value": 0.05, "technique": "no modulation", "rationale": "still -> motion off"}],
+    "aggressive": [
+      {"macro": "M6", "value": 0.82, "technique": "hard saturation", "rationale": "aggressive -> drive up"},
+      {"macro": "M1", "value": 0.7, "technique": "open filter", "rationale": "aggressive -> bright"}
+    ],
+    "harsh": [{"macro": "M6", "value": 0.85, "technique": "waveshaping/distortion", "rationale": "harsh -> drive high"}],
+    "screaming": [{"macro": "M6", "value": 0.9, "technique": "hard sync/distortion", "rationale": "screaming -> drive max"}],
+    "distorted": [{"macro": "M6", "value": 0.8, "technique": "saturation", "rationale": "distorted -> drive up"}],
+    "smooth": [
+      {"macro": "M6", "value": 0.18, "technique": "reduce drive", "rationale": "smooth -> low drive"},
+      {"macro": "M1", "value": 0.42, "technique": "soften highs", "rationale": "smooth -> mellow tone"}
+    ],
+    "mellow": [{"macro": "M1", "value": 0.35, "technique": "low-pass", "rationale": "mellow -> darker tone"}],
+    "round": [{"macro": "M6", "value": 0.2, "technique": "reduce drive", "rationale": "round -> low drive"}],
+    "spacious": [{"macro": "M7", "value": 0.72, "technique": "reverb send up", "rationale": "spacious -> space up"}],
+    "wide": [{"macro": "M7", "value": 0.62, "technique": "space/stereo send", "rationale": "wide -> space up"}],
+    "lush": [{"macro": "M7", "value": 0.68, "technique": "reverb send up", "rationale": "lush -> space up"}],
+    "ambient": [
+      {"macro": "M7", "value": 0.78, "technique": "reverb send high", "rationale": "ambient -> space up"},
+      {"macro": "M3", "value": 0.6, "technique": "slow attack", "rationale": "ambient -> soft entry"}
+    ],
+    "reverberant": [{"macro": "M7", "value": 0.8, "technique": "reverb send high", "rationale": "reverberant -> space up"}],
+    "dry": [{"macro": "M7", "value": 0.08, "technique": "reverb send down", "rationale": "dry -> space down"}],
+    "close": [{"macro": "M7", "value": 0.1, "technique": "low send", "rationale": "close -> space down"}],
+    "intimate": [{"macro": "M7", "value": 0.12, "technique": "low send", "rationale": "intimate -> space down"}],
+    "vintage": [{"macro": "M8", "value": 0.72, "technique": "analog drift/character", "rationale": "vintage -> character up"}],
+    "analog": [{"macro": "M8", "value": 0.7, "technique": "analog drift", "rationale": "analog -> character up"}],
+    "organic": [{"macro": "M8", "value": 0.65, "technique": "random/drift per voice", "rationale": "organic -> character up"}],
+    "digital": [{"macro": "M8", "value": 0.18, "technique": "neutral/clean engine", "rationale": "digital -> character down"}],
+    "clinical": [{"macro": "M8", "value": 0.1, "technique": "neutral engine", "rationale": "clinical -> character down"}],
+    "metallic": [
+      {"macro": "M8", "value": 0.7, "technique": "FM/metallic overtones", "rationale": "metallic -> character up"},
+      {"macro": "M2", "value": 0.6, "technique": "inharmonic texture", "rationale": "metallic -> texture up"}
+    ]
+  }
+}

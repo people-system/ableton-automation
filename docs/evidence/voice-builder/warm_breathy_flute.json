@@ -1,0 +1,62 @@
+{
+  "voice_name": "warm_breathy_flute",
+  "spec_version": 1,
+  "description": "warm breathy flute, soft and lush, evolving",
+  "moves": [
+    {
+      "target": "macro",
+      "id": "M1",
+      "name": "Brightness",
+      "value": 0.38,
+      "rationale": "warm -> soften highs"
+    },
+    {
+      "target": "macro",
+      "id": "M2",
+      "name": "Texture",
+      "value": 0.72,
+      "rationale": "breathy -> texture up"
+    },
+    {
+      "target": "macro",
+      "id": "M3",
+      "name": "Attack",
+      "value": 0.6,
+      "rationale": "soft -> gentle attack"
+    },
+    {
+      "target": "macro",
+      "id": "M5",
+      "name": "Motion",
+      "value": 0.72,
+      "rationale": "evolving -> motion up"
+    },
+    {
+      "target": "macro",
+      "id": "M6",
+      "name": "Drive",
+      "value": 0.15,
+      "rationale": "soft -> low drive"
+    },
+    {
+      "target": "macro",
+      "id": "M7",
+      "name": "Space",
+      "value": 0.68,
+      "rationale": "lush -> space up"
+    },
+    {
+      "target": "macro",
+      "id": "M8",
+      "name": "Character",
+      "value": 0.68,
+      "rationale": "warm -> vintage character"
+    }
+  ],
+  "unmapped": [
+    {
+      "request": "flute",
+      "suggestion": "muffled, metallic, sustained"
+    }
+  ]
+}

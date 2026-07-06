@@ -1,0 +1,59 @@
+{
+  "voice_name": "gritty_acid_bass",
+  "spec_version": 1,
+  "description": "gritty aggressive acid bass, dark and plucky, dry",
+  "moves": [
+    {
+      "target": "macro",
+      "id": "M1",
+      "name": "Brightness",
+      "value": 0.46,
+      "rationale": "aggressive -> bright; dark -> cutoff down"
+    },
+    {
+      "target": "macro",
+      "id": "M2",
+      "name": "Texture",
+      "value": 0.7,
+      "rationale": "gritty -> texture up"
+    },
+    {
+      "target": "macro",
+      "id": "M3",
+      "name": "Attack",
+      "value": 0.12,
+      "rationale": "plucky -> fast attack"
+    },
+    {
+      "target": "macro",
+      "id": "M4",
+      "name": "Release",
+      "value": 0.25,
+      "rationale": "plucky -> short tail"
+    },
+    {
+      "target": "macro",
+      "id": "M6",
+      "name": "Drive",
+      "value": 0.76,
+      "rationale": "gritty -> drive up; aggressive -> drive up"
+    },
+    {
+      "target": "macro",
+      "id": "M7",
+      "name": "Space",
+      "value": 0.08,
+      "rationale": "dry -> space down"
+    }
+  ],
+  "unmapped": [
+    {
+      "request": "acid",
+      "suggestion": "animated, clinical, digital"
+    },
+    {
+      "request": "bass",
+      "suggestion": "aggressive, ambient, breathy"
+    }
+  ]
+}
