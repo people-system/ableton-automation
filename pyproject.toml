@@ -1,0 +1,23 @@
+[project]
+name = "ableton_ai"
+version = "0.1.0"
+description = "AI-assisted Ableton production pipeline (v1). See docs/spec.md."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+# Source lives under src/; tests import `ableton_ai.*` without an install step.
+pythonpath = ["src"]
+testpaths = ["tests"]
+# Integration tests require a running Ableton Live; excluded from the default run.
+addopts = "-ra --strict-markers -m 'not integration'"
+markers = [
+    "integration: requires a running Ableton Live + MCP remote script (run on the Mac)",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

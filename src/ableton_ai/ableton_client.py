@@ -1,0 +1,327 @@
+"""Thin, portable client for the AbletonMCP remote-script socket.
+
+This is the connection foundation every later feature inherits (spec §F2). It
+owns the three things the spec requires be solved once, in one place:
+
+  1. a **fast, bounded connect** — a clear, actionable error within ~5s when
+     Live is not reachable, with **no hang and no silent retry loop**;
+  2. a single **error taxonomy** every feature can catch uniformly;
+  3. the **exact wire protocol** the extended remote script speaks:
+     request  ``{"type": <command>, "params": {...}}``
+     response ``{"status": "success", "result": {...}}``  or
+              ``{"status": "error",   "message": "..."}``.
+
+The client performs **no writes on its own**; the read helpers here are
+non-destructive (they never create, rename, or delete user content). It is
+pure-stdlib and portable — it runs on whichever machine hosts Ableton Live
+(macOS is the v1 target); ``host``/``port`` are configurable.
+
+Protocol mirrored from ``ableton-mcp-extended`` @ 1116449
+(``MCP_Server/server.py`` :: ``AbletonConnection``). No code copied — MIT.
+"""
+
+from __future__ import annotations
+
+import json
+import socket
+from dataclasses import dataclass, field
+from typing import Any, Callable, Optional
+
+# --- wire defaults -----------------------------------------------------------
+
+DEFAULT_HOST = "localhost"
+DEFAULT_PORT = 9877
+CONNECT_TIMEOUT = 5.0        # spec §F2: actionable error within 5s if Live is down
+READ_TIMEOUT = 10.0          # read-back / non-modifying commands
+MODIFY_READ_TIMEOUT = 15.0   # state-modifying commands (Live needs time to apply)
+RECV_BUFFER = 8192
+
+#: Commands that change Live state -> use the longer read timeout. Mirrors the
+#: extended remote script's own list; handlers ported from ableton-mcp-pro
+#: (F4/F6/F8) get appended here as they land.
+MODIFYING_COMMANDS = frozenset({
+    "create_midi_track", "create_audio_track", "set_track_name",
+    "create_clip", "add_notes_to_clip", "set_clip_name", "set_tempo",
+    "fire_clip", "stop_clip", "start_playback", "stop_playback",
+    "set_device_parameter", "set_device_enabled", "delete_device",
+    "navigate_preset", "load_instrument_or_effect", "set_song_time",
+    "set_arrangement_loop", "jump_to_cue", "create_cue_point",
+    "delete_cue_point", "create_arrangement_clip",
+    "create_arrangement_audio_clip", "duplicate_to_arrangement",
+    "delete_arrangement_clip", "set_arrangement_clip_property",
+    "set_view", "control_arrangement_view", "manage_clip_automation",
+    "set_track_volume", "set_track_panning",
+})
+
+_DOC = "See docs/connection.md."
+
+
+# --- error taxonomy ----------------------------------------------------------
+
+class AbletonClientError(Exception):
+    """Base class for all client errors. Every message is a one-line, actionable
+    diagnosis suitable for showing straight to the user."""
+
+
+class AbletonNotRunning(AbletonClientError):
+    """The remote script could not be reached, or dropped the connection:
+    Live is closed, the AbletonMCP Control Surface is not enabled, or the
+    host/port is wrong."""
+
+
+class AbletonTimeout(AbletonClientError):
+    """The connection was accepted but Live did not answer within the timeout."""
+
+
+class AbletonCommandError(AbletonClientError):
+    """Live processed the command and returned ``status: error``."""
+
+
+class AbletonProtocolError(AbletonClientError):
+    """The reply was not the expected JSON envelope (version/remote-script
+    mismatch)."""
+
+
+# --- socket factory (injectable for tests) -----------------------------------
+
+def _default_socket_factory() -> socket.socket:
+    return socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+
+def _safe_close(sock: Optional[socket.socket]) -> None:
+    if sock is not None:
+        try:
+            sock.close()
+        except OSError:
+            pass
+
+
+# --- client ------------------------------------------------------------------
+
+@dataclass
+class AbletonClient:
+    """A single, non-reconnecting session to the AbletonMCP remote script.
+
+    Usage::
+
+        with AbletonClient(host="192.168.1.20") as ab:
+            report = ab.confirm()          # read-only session snapshot
+
+    One command is sent per call and exactly one response is awaited — there is
+    deliberately **no retry loop**. On any failure the socket is dropped and a
+    typed :class:`AbletonClientError` is raised; the caller decides whether to
+    reconnect.
+    """
+
+    host: str = DEFAULT_HOST
+    port: int = DEFAULT_PORT
+    connect_timeout: float = CONNECT_TIMEOUT
+    read_timeout: float = READ_TIMEOUT
+    modify_read_timeout: float = MODIFY_READ_TIMEOUT
+    socket_factory: Callable[[], socket.socket] = _default_socket_factory
+    _sock: Optional[socket.socket] = field(default=None, init=False, repr=False)
+
+    # -- lifecycle ----------------------------------------------------------
+
+    @property
+    def connected(self) -> bool:
+        return self._sock is not None
+
+    def connect(self) -> "AbletonClient":
+        """Open the socket. Bounded by ``connect_timeout``; raises
+        :class:`AbletonNotRunning` with an actionable message on failure.
+        Idempotent — a no-op if already connected."""
+        if self._sock is not None:
+            return self
+        sock = self.socket_factory()
+        sock.settimeout(self.connect_timeout)
+        try:
+            sock.connect((self.host, self.port))
+        except (ConnectionRefusedError, socket.timeout, TimeoutError, OSError) as exc:
+            _safe_close(sock)
+            raise AbletonNotRunning(
+                f"Cannot reach Ableton at {self.host}:{self.port} "
+                f"({type(exc).__name__}). Is Live running with the AbletonMCP "
+                f"Control Surface enabled? {_DOC}"
+            ) from exc
+        self._sock = sock
+        return self
+
+    def close(self) -> None:
+        _safe_close(self._sock)
+        self._sock = None
+
+    def __enter__(self) -> "AbletonClient":
+        return self.connect()
+
+    def __exit__(self, *exc_info: Any) -> None:
+        self.close()
+
+    # -- core round-trip ----------------------------------------------------
+
+    def send_command(self, command_type: str, params: Optional[dict] = None) -> Any:
+        """Send one command and return its ``result``.
+
+        Connects lazily if needed. Exactly one request / one response, no retry.
+        Raises the appropriate :class:`AbletonClientError` subclass on failure.
+        """
+        if self._sock is None:
+            self.connect()
+
+        command = {"type": command_type, "params": params or {}}
+        is_modifying = command_type in MODIFYING_COMMANDS
+
+        try:
+            self._sock.sendall(json.dumps(command).encode("utf-8"))
+            self._sock.settimeout(
+                self.modify_read_timeout if is_modifying else self.read_timeout
+            )
+            raw = self._receive_full_response(self._sock)
+        except socket.timeout as exc:
+            self.close()
+            raise AbletonTimeout(
+                f"Ableton did not respond to '{command_type}' within "
+                f"{self.modify_read_timeout if is_modifying else self.read_timeout}s. "
+                f"If the command modifies state it may still have applied — "
+                f"reconnect and read back to verify. {_DOC}"
+            ) from exc
+        except (ConnectionError, BrokenPipeError, ConnectionResetError, OSError) as exc:
+            self.close()
+            raise AbletonNotRunning(
+                f"Connection to Ableton lost during '{command_type}' "
+                f"({type(exc).__name__}). Is Live still running? {_DOC}"
+            ) from exc
+
+        try:
+            reply = json.loads(raw.decode("utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            self.close()
+            raise AbletonProtocolError(
+                f"Could not parse Ableton's reply to '{command_type}' "
+                f"({exc}). Remote-script/version mismatch? {_DOC}"
+            ) from exc
+
+        if not isinstance(reply, dict) or "status" not in reply:
+            raise AbletonProtocolError(
+                f"Malformed reply to '{command_type}': expected a JSON object "
+                f"with a 'status' field. {_DOC}"
+            )
+        if reply.get("status") == "error":
+            raise AbletonCommandError(
+                f"Ableton refused '{command_type}': "
+                f"{reply.get('message', 'unknown error')}"
+            )
+        return reply.get("result", {})
+
+    def _receive_full_response(self, sock: socket.socket) -> bytes:
+        """Read chunks until the accumulated bytes form a complete JSON object.
+
+        A ``socket.timeout`` mid-read propagates to :meth:`send_command` (→
+        :class:`AbletonTimeout`). A clean close before any data means the remote
+        script never answered."""
+        chunks: list[bytes] = []
+        while True:
+            chunk = sock.recv(RECV_BUFFER)  # may raise socket.timeout -> caller
+            if not chunk:
+                if not chunks:
+                    raise AbletonNotRunning(
+                        f"Ableton closed the connection before replying. "
+                        f"Is the remote script loaded as a Control Surface? {_DOC}"
+                    )
+                break  # closed mid-stream; hand partial bytes to json.loads
+            chunks.append(chunk)
+            data = b"".join(chunks)
+            try:
+                json.loads(data.decode("utf-8"))
+                return data
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue  # incomplete JSON, keep reading
+        return b"".join(chunks)
+
+    # -- non-destructive read helpers ---------------------------------------
+
+    def get_session_info(self) -> dict:
+        """Tempo, time signature, track count, transport state (read-only)."""
+        return self.send_command("get_session_info")
+
+    def get_track_info(self, track_index: int) -> dict:
+        """Name, type, clip slots, and device list for one track (read-only)."""
+        return self.send_command("get_track_info", {"track_index": track_index})
+
+    def get_device_parameters(self, track_index: int, device_index: int) -> dict:
+        """Parameter list for one device on one track (read-only)."""
+        return self.send_command(
+            "get_device_parameters",
+            {"track_index": track_index, "device_index": device_index},
+        )
+
+    # -- high-level confirmation (read-only; used by the F2 smoke test) ------
+
+    def confirm(self) -> dict:
+        """Read a full, non-destructive snapshot of the session and return a
+        structured report. Modifies nothing. This is the payload the F2 smoke
+        test prints and the eventual ``/connect-check`` command surfaces.
+        """
+        session = self.get_session_info()
+        track_count = int(
+            session.get("track_count")
+            or session.get("num_tracks")
+            or len(session.get("tracks", []))
+            or 0
+        )
+
+        tracks: list[dict] = []
+        first_device: Optional[dict] = None
+        for i in range(track_count):
+            info = self.get_track_info(i)
+            devices = info.get("devices", []) or []
+            tracks.append({
+                "index": i,
+                "name": info.get("name"),
+                "type": info.get("type") or info.get("track_type"),
+                "device_count": len(devices),
+                "clip_slots_with_clips": _count_clips(info),
+            })
+            if first_device is None and devices:
+                first_device = {"track_index": i, "device_index": 0}
+
+        device_param_probe: Optional[dict] = None
+        if first_device is not None:
+            params = self.get_device_parameters(**first_device)
+            plist = params.get("parameters", params) if isinstance(params, dict) else params
+            device_param_probe = {
+                **first_device,
+                "parameter_count": len(plist) if hasattr(plist, "__len__") else None,
+            }
+
+        return {
+            "endpoint": f"{self.host}:{self.port}",
+            "tempo": session.get("tempo"),
+            "time_signature": _time_sig(session),
+            "track_count": track_count,
+            "is_playing": session.get("is_playing"),
+            "tracks": tracks,
+            "device_param_probe": device_param_probe,
+        }
+
+
+# --- helpers -----------------------------------------------------------------
+
+def _count_clips(track_info: dict) -> int:
+    slots = track_info.get("clip_slots") or track_info.get("clips") or []
+    if not isinstance(slots, list):
+        return 0
+    count = 0
+    for s in slots:
+        if isinstance(s, dict) and (s.get("has_clip") or s.get("clip")):
+            count += 1
+    return count
+
+
+def _time_sig(session: dict) -> Optional[str]:
+    num = session.get("signature_numerator") or session.get("time_sig_numerator")
+    den = session.get("signature_denominator") or session.get("time_sig_denominator")
+    if num and den:
+        return f"{num}/{den}"
+    ts = session.get("time_signature")
+    return str(ts) if ts is not None else None
